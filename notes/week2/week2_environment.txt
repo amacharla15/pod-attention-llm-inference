@@ -1,0 +1,5 @@
+GPU: NVIDIA A100-SXM4-80GB
+Compute capability: 8.0
+PyTorch: 2.9.0+cu130
+CUDA: 13.0
+FlashInfer: 0.6.18.post1
