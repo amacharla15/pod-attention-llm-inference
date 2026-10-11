@@ -1,0 +1,219 @@
+GPU: NVIDIA A100-SXM4-80GB
+Versions: torch 2.9.0+cu130, cuda 13.0, flashinfer 0.6.18.post1
+1 / 54 chunk 512 batch 16 ctx 512
+  seq 0.082 streams 0.064 pod 0.06 ms
+  speedup vs streams 1.06 vs seq 1.36 decode: tensor
+  error 0.0 0.0053
+2 / 54 chunk 512 batch 16 ctx 1024
+  seq 0.136 streams 0.104 pod 0.107 ms
+  speedup vs streams 0.98 vs seq 1.27 decode: tensor
+  error 0.0 0.0035
+3 / 54 chunk 512 batch 16 ctx 2048
+  seq 0.236 streams 0.175 pod 0.187 ms
+  speedup vs streams 0.94 vs seq 1.26 decode: tensor
+  error 0.0 0.0036
+4 / 54 chunk 512 batch 16 ctx 4096
+  seq 0.432 streams 0.315 pod 0.346 ms
+  speedup vs streams 0.91 vs seq 1.25 decode: tensor
+  error 0.0 0.0039
+5 / 54 chunk 512 batch 16 ctx 8192
+  seq 0.849 streams 0.659 pod 0.665 ms
+  speedup vs streams 0.99 vs seq 1.28 decode: cuda
+  error 0.0 0.0055
+6 / 54 chunk 512 batch 16 ctx 16384
+  seq 1.689 streams 1.306 pod 1.335 ms
+  speedup vs streams 0.98 vs seq 1.26 decode: cuda
+  error 0.0 0.0039
+7 / 54 chunk 512 batch 64 ctx 512
+  seq 0.136 streams 0.143 pod 0.112 ms
+  speedup vs streams 1.28 vs seq 1.21 decode: cuda
+  error 0.0 0.0048
+8 / 54 chunk 512 batch 64 ctx 1024
+  seq 0.242 streams 0.28 pod 0.189 ms
+  speedup vs streams 1.48 vs seq 1.28 decode: cuda
+  error 0.0 0.0034
+9 / 54 chunk 512 batch 64 ctx 2048
+  seq 0.452 streams 0.514 pod 0.344 ms
+  speedup vs streams 1.49 vs seq 1.31 decode: cuda
+  error 0.0 0.0051
+10 / 54 chunk 512 batch 64 ctx 4096
+  seq 0.886 streams 0.773 pod 0.684 ms
+  speedup vs streams 1.13 vs seq 1.29 decode: tensor
+  error 0.0 0.0038
+11 / 54 chunk 512 batch 64 ctx 8192
+  seq 1.753 streams 1.513 pod 1.342 ms
+  speedup vs streams 1.13 vs seq 1.31 decode: tensor
+  error 0.0 0.0052
+12 / 54 chunk 512 batch 64 ctx 16384
+  seq 3.484 streams 3.046 pod 2.709 ms
+  speedup vs streams 1.12 vs seq 1.29 decode: tensor
+  error 0.0 0.0038
+13 / 54 chunk 512 batch 128 ctx 512
+  seq 0.22 streams 0.199 pod 0.186 ms
+  speedup vs streams 1.07 vs seq 1.18 decode: tensor
+  error 0.0 0.0035
+14 / 54 chunk 512 batch 128 ctx 1024
+  seq 0.398 streams 0.365 pod 0.34 ms
+  speedup vs streams 1.07 vs seq 1.17 decode: tensor
+  error 0.0 0.0028
+15 / 54 chunk 512 batch 128 ctx 2048
+  seq 0.754 streams 0.712 pod 0.65 ms
+  speedup vs streams 1.09 vs seq 1.16 decode: tensor
+  error 0.0 0.0034
+16 / 54 chunk 512 batch 128 ctx 4096
+  seq 1.477 streams 1.39 pod 1.256 ms
+  speedup vs streams 1.11 vs seq 1.18 decode: tensor
+  error 0.0 0.0034
+17 / 54 chunk 512 batch 128 ctx 8192
+  seq 2.915 streams 2.767 pod 2.494 ms
+  speedup vs streams 1.11 vs seq 1.17 decode: tensor
+  error 0.0 0.0034
+18 / 54 chunk 512 batch 128 ctx 16384
+  seq 5.799 streams 5.543 pod 4.975 ms
+  speedup vs streams 1.11 vs seq 1.17 decode: tensor
+  error 0.0 0.0035
+19 / 54 chunk 1024 batch 16 ctx 512
+  seq 0.129 streams 0.092 pod 0.106 ms
+  speedup vs streams 0.87 vs seq 1.22 decode: tensor
+  error 0.0 0.0043
+20 / 54 chunk 1024 batch 16 ctx 1024
+  seq 0.152 streams 0.113 pod 0.106 ms
+  speedup vs streams 1.07 vs seq 1.44 decode: tensor
+  error 0.0 0.0038
+21 / 54 chunk 1024 batch 16 ctx 2048
+  seq 0.302 streams 0.225 pod 0.218 ms
+  speedup vs streams 1.03 vs seq 1.39 decode: tensor
+  error 0.0 0.0054
+22 / 54 chunk 1024 batch 16 ctx 4096
+  seq 0.544 streams 0.462 pod 0.439 ms
+  speedup vs streams 1.05 vs seq 1.24 decode: tensor
+  error 0.0 0.0067
+23 / 54 chunk 1024 batch 16 ctx 8192
+  seq 1.095 streams 0.864 pod 0.888 ms
+  speedup vs streams 0.97 vs seq 1.23 decode: cuda
+  error 0.0 0.0062
+24 / 54 chunk 1024 batch 16 ctx 16384
+  seq 2.202 streams 1.764 pod 1.819 ms
+  speedup vs streams 0.97 vs seq 1.21 decode: cuda
+  error 0.0 0.0043
+25 / 54 chunk 1024 batch 64 ctx 512
+  seq 0.183 streams 0.176 pod 0.139 ms
+  speedup vs streams 1.27 vs seq 1.32 decode: cuda
+  error 0.0 0.0044
+26 / 54 chunk 1024 batch 64 ctx 1024
+  seq 0.259 streams 0.289 pod 0.203 ms
+  speedup vs streams 1.42 vs seq 1.28 decode: cuda
+  error 0.0 0.0063
+27 / 54 chunk 1024 batch 64 ctx 2048
+  seq 0.52 streams 0.568 pod 0.365 ms
+  speedup vs streams 1.55 vs seq 1.42 decode: cuda
+  error 0.0 0.0048
+28 / 54 chunk 1024 batch 64 ctx 4096
+  seq 0.998 streams 0.897 pod 0.723 ms
+  speedup vs streams 1.24 vs seq 1.38 decode: tensor
+  error 0.0 0.0037
+29 / 54 chunk 1024 batch 64 ctx 8192
+  seq 2.001 streams 1.79 pod 1.433 ms
+  speedup vs streams 1.25 vs seq 1.4 decode: tensor
+  error 0.0 0.0053
+30 / 54 chunk 1024 batch 64 ctx 16384
+  seq 4.005 streams 3.601 pod 2.883 ms
+  speedup vs streams 1.25 vs seq 1.39 decode: tensor
+  error 0.0 0.0073
+31 / 54 chunk 1024 batch 128 ctx 512
+  seq 0.266 streams 0.224 pod 0.209 ms
+  speedup vs streams 1.07 vs seq 1.27 decode: tensor
+  error 0.0 0.0037
+32 / 54 chunk 1024 batch 128 ctx 1024
+  seq 0.413 streams 0.37 pod 0.348 ms
+  speedup vs streams 1.06 vs seq 1.18 decode: tensor
+  error 0.0 0.0033
+33 / 54 chunk 1024 batch 128 ctx 2048
+  seq 0.823 streams 0.75 pod 0.668 ms
+  speedup vs streams 1.12 vs seq 1.23 decode: tensor
+  error 0.0 0.0047
+34 / 54 chunk 1024 batch 128 ctx 4096
+  seq 1.587 streams 1.486 pod 1.302 ms
+  speedup vs streams 1.14 vs seq 1.22 decode: tensor
+  error 0.0 0.0032
+35 / 54 chunk 1024 batch 128 ctx 8192
+  seq 3.161 streams 2.972 pod 2.589 ms
+  speedup vs streams 1.15 vs seq 1.22 decode: tensor
+  error 0.0 0.005
+36 / 54 chunk 1024 batch 128 ctx 16384
+  seq 6.318 streams 5.934 pod 5.17 ms
+  speedup vs streams 1.15 vs seq 1.22 decode: tensor
+  error 0.0 0.0034
+37 / 54 chunk 2048 batch 16 ctx 512
+  seq 0.276 streams 0.239 pod 0.251 ms
+  speedup vs streams 0.95 vs seq 1.1 decode: tensor
+  error 0.0 0.0055
+38 / 54 chunk 2048 batch 16 ctx 1024
+  seq 0.296 streams 0.238 pod 0.256 ms
+  speedup vs streams 0.93 vs seq 1.15 decode: tensor
+  error 0.0 0.0034
+39 / 54 chunk 2048 batch 16 ctx 2048
+  seq 0.332 streams 0.268 pod 0.266 ms
+  speedup vs streams 1.01 vs seq 1.25 decode: tensor
+  error 0.0 0.0053
+40 / 54 chunk 2048 batch 16 ctx 4096
+  seq 0.758 streams 0.648 pod 0.648 ms
+  speedup vs streams 1.0 vs seq 1.17 decode: tensor
+  error 0.0 0.0036
+41 / 54 chunk 2048 batch 16 ctx 8192
+  seq 1.549 streams 1.442 pod 1.322 ms
+  speedup vs streams 1.09 vs seq 1.17 decode: cuda
+  error 0.0 0.006
+42 / 54 chunk 2048 batch 16 ctx 16384
+  seq 3.152 streams 2.947 pod 2.789 ms
+  speedup vs streams 1.06 vs seq 1.13 decode: cuda
+  error 0.0 0.004
+43 / 54 chunk 2048 batch 64 ctx 512
+  seq 0.325 streams 0.283 pod 0.286 ms
+  speedup vs streams 0.99 vs seq 1.14 decode: cuda
+  error 0.0 0.0048
+44 / 54 chunk 2048 batch 64 ctx 1024
+  seq 0.4 streams 0.395 pod 0.305 ms
+  speedup vs streams 1.29 vs seq 1.31 decode: cuda
+  error 0.0 0.0022
+45 / 54 chunk 2048 batch 64 ctx 2048
+  seq 0.551 streams 0.617 pod 0.386 ms
+  speedup vs streams 1.6 vs seq 1.43 decode: cuda
+  error 0.0 0.0051
+46 / 54 chunk 2048 batch 64 ctx 4096
+  seq 1.211 streams 1.103 pod 0.846 ms
+  speedup vs streams 1.3 vs seq 1.43 decode: tensor
+  error 0.0 0.0038
+47 / 54 chunk 2048 batch 64 ctx 8192
+  seq 2.451 streams 2.318 pod 1.777 ms
+  speedup vs streams 1.3 vs seq 1.38 decode: tensor
+  error 0.0 0.0053
+48 / 54 chunk 2048 batch 64 ctx 16384
+  seq 4.934 streams 4.805 pod 3.71 ms
+  speedup vs streams 1.3 vs seq 1.33 decode: tensor
+  error 0.0 0.0042
+49 / 54 chunk 2048 batch 128 ctx 512
+  seq 0.41 streams 0.342 pod 0.317 ms
+  speedup vs streams 1.08 vs seq 1.29 decode: tensor
+  error 0.0 0.0029
+50 / 54 chunk 2048 batch 128 ctx 1024
+  seq 0.56 streams 0.487 pod 0.404 ms
+  speedup vs streams 1.21 vs seq 1.39 decode: tensor
+  error 0.0 0.0055
+51 / 54 chunk 2048 batch 128 ctx 2048
+  seq 0.855 streams 0.794 pod 0.701 ms
+  speedup vs streams 1.13 vs seq 1.22 decode: tensor
+  error 0.0 0.0049
+52 / 54 chunk 2048 batch 128 ctx 4096
+  seq 1.801 streams 1.686 pod 1.343 ms
+  speedup vs streams 1.26 vs seq 1.34 decode: tensor
+  error 0.0 0.0063
+53 / 54 chunk 2048 batch 128 ctx 8192
+  seq 3.611 streams 3.488 pod 2.71 ms
+  speedup vs streams 1.29 vs seq 1.33 decode: tensor
+  error 0.0 0.0053
+54 / 54 chunk 2048 batch 128 ctx 16384
+  seq 7.248 streams 7.136 pod 5.446 ms
+  speedup vs streams 1.31 vs seq 1.33 decode: tensor
+  error 0.0 0.0036
+done, 0 failed checks, saved week4_a100_full_run2.csv
