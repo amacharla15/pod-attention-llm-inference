@@ -35,7 +35,8 @@ The code and CSV results are saved in the project repository.
 - Trying different prefill sizes, decode batch sizes, and context lengths to see when POD-Attention helps more or less.
 - Keeping the Week 2 timing and correctness checks the same so the results are easier to compare.
 - Also checking if the benchmark needs any small changes before running a larger set of A100 experiments.
-**## Week 4 - Main A100 experiments**
+
+## Week 4 - Main A100 experiments**
 - Extended the Week 2 benchmark to 54 workloads using the Llama-3-8B attention shape on an A100.
 - Tested prefill chunk sizes of 512, 1024, and 2048, decode batch sizes of 16, 64, and 128, and context lengths from 512 to 16K.
 - Compared prefill-only, decode-only, sequential execution, concurrent CUDA streams, and POD-Attention.
