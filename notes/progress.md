@@ -43,3 +43,13 @@ The code and CSV results are saved in the project repository.
 - Ran all 54 workloads three times using 10 warmup runs and 100 measured runs, with no correctness check failures.
 - POD was faster than CUDA streams in 42 out of 54 workloads, but streams performed better in some cases with smaller decode batches.
 - Saved the benchmark code and CSV results for Week 5 profiling and analysis.
+
+**## Week 5 - A100 profiling and analysis**
+- Looked at the Week 4 results and selected three workloads where POD showed a large improvement, a smaller improvement, and a case where CUDA streams were faster.
+- Set up Nsight Systems on the A100 to study how prefill and decode execute on the GPU.
+- Profiled prefill-only, decode-only, sequential execution, concurrent CUDA streams, and POD-Attention for the three workloads.
+- Used NVTX markers to separate the different execution methods and collected GPU kernel timings and execution timelines.
+- Found that prefill and decode overlap on separate CUDA streams, but the amount of overlap is different across workloads.
+- POD performed better in two selected cases, while CUDA streams were faster in the smaller decode batch case.
+- Saved the Nsight profiling reports and timelines in the project repository for further analysis.
+- Next week I will compare the A100 results with the original paper and prepare graphs and tables.
