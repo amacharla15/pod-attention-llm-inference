@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-pod-dispatch"
+version = "0.6.0"
+description = "Workload-aware POD-Attention dispatch for vLLM's FlashAttention backend (prototype)"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+pod_dispatch = "vllm_pod_dispatch:register"
+
+[tool.setuptools]
+packages = ["vllm_pod_dispatch"]
+
+[tool.setuptools.package-data]
+vllm_pod_dispatch = ["*.cuh"]

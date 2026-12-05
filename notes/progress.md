@@ -53,3 +53,31 @@ The code and CSV results are saved in the project repository.
 - POD performed better in two selected cases, while CUDA streams were faster in the smaller decode batch case.
 - Saved the Nsight profiling reports and timelines in the project repository for further analysis.
 - Next week I will compare the A100 results with the original paper and prepare graphs and tables.
+## Week 6 - H100: Hopper fused prefill + decode kernel
+- Repeated the POD comparison on an H100 SXM. BatchPOD was slower than FlashAttention-3 on prefill-heavy batches,
+  because it uses the older Ampere-style kernel and does not use Hopper features (TMA, wgmma).
+- Tried splitting the GPU between FA3 prefill and FA3 decode with green contexts (separate SM partitions). The
+  split beat plain FA3; later it was also faster than my fused kernel on decode-heavy shapes, while the fused
+  kernel was about 32% faster on shapes with a small prefill.
+- Built a fused kernel: FlashInfer's Hopper prefill kernel with a 4th warpgroup that runs all decode requests on the
+  same SMs. Measured where the time went: decode loads slowed prefill down in the memory system, and the decode
+  math wasted 75% of each tensor-core instruction.
+- Fixed both: TMA tensor loads with an L2 evict_first hint, and transposed GQA decode math (16 MMAs per 16-token
+  stage instead of 32). Checked the transposed fragment layout with a CPU emulator before running it.
+- Kernel level (vLLM KV layout): fused beat vLLM's FA3 path on all six main shapes (+10.8% to +36.0%) and beat
+  BatchPOD on prefill-heavy shapes. It loses to FA3 when there are only a few decodes (-8.4%) and to BatchPOD when
+  decode dominates (-3% to -9%).
+### Problems / notes
+- First vLLM run used the fused kernel for 0 batches: vLLM 0.34 picked a KV page size other than 16. Added a
+  rejection message and ran every mode with block size 16.
+- One logprob divergence (gap 2.0) looked suspicious, so I added a shadow check against a float32 reference.
+
+## Week 7 - vLLM serving test and correctness
+- Integrated the fused kernel into vLLM 0.34 as a plugin (VLLM_POD_DISPATCH=4). It reads vLLM's KV cache in place
+  through 4-D TMA tensor maps.
+- Serving test, Qwen3-4B, 8K input / 512 output, 48 concurrent, 3 runs per mode: +4.6% output throughput over FA3,
+  +1.9% over BatchPOD; mean TPOT -4.7%, mean TTFT -3.5%, median TTFT -7.0%. Run-to-run spread was about 0.2%.
+- Correctness on real inputs: fused error vs a float32 exact reference matched FA3 (mean 0.0092 vs 0.0094 over
+  8,414 rows). Generation drift vs FA3 is the same as BatchPOD's (18/64 identical outputs for both).
+- Next: more models and workloads, a dispatcher that picks fused / BatchPOD / FA3 per batch, and a short technical
+  report before contacting the FlashInfer maintainers and the POD-Attention authors.

@@ -1,0 +1,22 @@
+Obtaining file:///workspace/vllm-pod-dispatch-v6
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: vllm-pod-dispatch
+  Building editable for vllm-pod-dispatch (pyproject.toml): started
+  Building editable for vllm-pod-dispatch (pyproject.toml): finished with status 'done'
+  Created wheel for vllm-pod-dispatch: filename=vllm_pod_dispatch-0.6.0-0.editable-py3-none-any.whl size=3154 sha256=6b450de6f7566b7a47b27cf546097324be315574bf7db389005fff57ed9e1aea
+  Stored in directory: /tmp/pip-ephem-wheel-cache-4jm48882/wheels/37/89/df/33d12d45ab62dee13990ec3f472d11d06f664457411587122a
+Successfully built vllm-pod-dispatch
+Installing collected packages: vllm-pod-dispatch
+  Attempting uninstall: vllm-pod-dispatch
+    Found existing installation: vllm-pod-dispatch 0.6.0
+    Uninstalling vllm-pod-dispatch-0.6.0:
+      Successfully uninstalled vllm-pod-dispatch-0.6.0
+Successfully installed vllm-pod-dispatch-0.6.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.

@@ -1,0 +1,339 @@
+root@73281012ddd6:/workspace# python mixed_bench.py --prefill_ctx 16384 --out h100_mixed_pctx16k.csv 2>&1 | tee h100_pctx16k_log.txt
+gpu: NVIDIA H100 80GB HBM3 torch: 2.14.0+cu130 cuda: 13.0 flashinfer: 0.7.3
+vllm: 0.34.0
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 512
+  t_prefill=229.2 t_decode_tc=15.6 t_decode_cc=17.3 A_seq_tc=254.9 B_seq_cc=250.1 C_streams_tc=242.3 D_streams_cc=260.4 E_pod=550.8 F_batchattn=427.3 G_fa_varlen=226.4
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 1024
+  t_prefill=229.3 t_decode_tc=33.6 t_decode_cc=32.2 A_seq_tc=267.7 B_seq_cc=262.7 C_streams_tc=250.2 D_streams_cc=261.9 E_pod=562.5 F_batchattn=437.8 G_fa_varlen=237.4
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 2048
+  t_prefill=228.3 t_decode_tc=55.6 t_decode_cc=57.6 A_seq_tc=288.0 B_seq_cc=288.5 C_streams_tc=270.8 D_streams_cc=285.3 E_pod=571.7 F_batchattn=462.1 G_fa_varlen=258.1
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 4096
+  t_prefill=229.2 t_decode_tc=99.3 t_decode_cc=103.0 A_seq_tc=335.1 B_seq_cc=335.2 C_streams_tc=313.8 D_streams_cc=330.3 E_pod=585.0 F_batchattn=516.9 G_fa_varlen=300.0
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 8192
+  t_prefill=229.6 t_decode_tc=186.2 t_decode_cc=194.0 A_seq_tc=422.4 B_seq_cc=426.3 C_streams_tc=402.8 D_streams_cc=421.7 E_pod=609.3 F_batchattn=638.2 G_fa_varlen=384.6
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 16384
+  t_prefill=229.1 t_decode_tc=361.6 t_decode_cc=373.8 A_seq_tc=594.6 B_seq_cc=609.7 C_streams_tc=574.4 D_streams_cc=605.1 E_pod=660.6 F_batchattn=747.5 G_fa_varlen=556.1
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 512
+  t_prefill=228.8 t_decode_tc=54.4 t_decode_cc=59.5 A_seq_tc=288.0 B_seq_cc=290.8 C_streams_tc=270.8 D_streams_cc=291.2 E_pod=564.4 F_batchattn=460.4 G_fa_varlen=264.1
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 1024
+  t_prefill=229.2 t_decode_tc=97.5 t_decode_cc=105.6 A_seq_tc=331.1 B_seq_cc=336.1 C_streams_tc=311.8 D_streams_cc=342.0 E_pod=581.6 F_batchattn=512.5 G_fa_varlen=305.9
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 2048
+  t_prefill=228.5 t_decode_tc=183.1 t_decode_cc=198.6 A_seq_tc=416.6 B_seq_cc=428.7 C_streams_tc=395.0 D_streams_cc=444.6 E_pod=607.1 F_batchattn=640.6 G_fa_varlen=389.1
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 4096
+  t_prefill=228.1 t_decode_tc=356.6 t_decode_cc=385.4 A_seq_tc=591.0 B_seq_cc=614.0 C_streams_tc=570.4 D_streams_cc=647.9 E_pod=659.1 F_batchattn=749.2 G_fa_varlen=556.1
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 8192
+  t_prefill=229.5 t_decode_tc=708.3 t_decode_cc=735.5 A_seq_tc=943.4 B_seq_cc=985.7 C_streams_tc=921.9 D_streams_cc=1054.8 E_pod=779.1 F_batchattn=938.5 G_fa_varlen=897.1
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 16384
+  t_prefill=230.2 t_decode_tc=1405.5 t_decode_cc=1453.7 A_seq_tc=1642.0 B_seq_cc=1724.8 C_streams_tc=1620.8 D_streams_cc=1862.4 E_pod=1462.8 F_batchattn=1533.1 G_fa_varlen=1580.4
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 512
+  t_prefill=232.5 t_decode_tc=99.5 t_decode_cc=99.0 A_seq_tc=333.6 B_seq_cc=330.5 C_streams_tc=316.9 D_streams_cc=335.1 E_pod=584.0 F_batchattn=512.2 G_fa_varlen=310.3
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 1024
+  t_prefill=229.1 t_decode_tc=184.8 t_decode_cc=191.0 A_seq_tc=418.5 B_seq_cc=422.8 C_streams_tc=399.1 D_streams_cc=438.0 E_pod=609.2 F_batchattn=640.8 G_fa_varlen=395.6
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 2048
+  t_prefill=229.0 t_decode_tc=357.3 t_decode_cc=377.3 A_seq_tc=591.8 B_seq_cc=607.4 C_streams_tc=572.0 D_streams_cc=639.3 E_pod=663.1 F_batchattn=749.8 G_fa_varlen=563.0
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 4096
+  t_prefill=230.1 t_decode_tc=706.1 t_decode_cc=731.1 A_seq_tc=941.0 B_seq_cc=975.0 C_streams_tc=919.1 D_streams_cc=1043.7 E_pod=796.7 F_batchattn=930.9 G_fa_varlen=901.3
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 8192
+  t_prefill=229.6 t_decode_tc=1401.5 t_decode_cc=1466.4 A_seq_tc=1636.0 B_seq_cc=1708.5 C_streams_tc=1615.1 D_streams_cc=1860.2 E_pod=1473.2 F_batchattn=1525.6 G_fa_varlen=1588.7
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 16384
+  t_prefill=230.5 t_decode_tc=2796.4 t_decode_cc=2974.9 A_seq_tc=3034.2 B_seq_cc=3228.8 C_streams_tc=3008.8 D_streams_cc=3457.0 E_pod=2865.5 F_batchattn=2908.4 G_fa_varlen=2976.0
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 512
+  t_prefill=449.6 t_decode_tc=15.9 t_decode_cc=17.3 A_seq_tc=479.8 B_seq_cc=474.6 C_streams_tc=458.3 D_streams_cc=458.3 E_pod=830.1 F_batchattn=823.7 G_fa_varlen=423.3
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 1024
+  t_prefill=452.0 t_decode_tc=34.1 t_decode_cc=32.6 A_seq_tc=489.2 B_seq_cc=485.8 C_streams_tc=458.9 D_streams_cc=475.0 E_pod=835.4 F_batchattn=818.2 G_fa_varlen=434.6
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 2048
+  t_prefill=452.8 t_decode_tc=56.3 t_decode_cc=58.4 A_seq_tc=509.2 B_seq_cc=510.4 C_streams_tc=468.9 D_streams_cc=498.8 E_pod=842.7 F_batchattn=833.2 G_fa_varlen=454.6
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 4096
+  t_prefill=450.2 t_decode_tc=99.9 t_decode_cc=102.7 A_seq_tc=553.0 B_seq_cc=554.6 C_streams_tc=511.1 D_streams_cc=546.6 E_pod=855.2 F_batchattn=865.6 G_fa_varlen=496.7
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 8192
+  t_prefill=450.1 t_decode_tc=186.2 t_decode_cc=193.6 A_seq_tc=640.7 B_seq_cc=644.8 C_streams_tc=598.8 D_streams_cc=640.4 E_pod=898.7 F_batchattn=969.5 G_fa_varlen=581.2
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 16384
+  t_prefill=452.1 t_decode_tc=361.9 t_decode_cc=378.2 A_seq_tc=816.2 B_seq_cc=829.2 C_streams_tc=775.3 D_streams_cc=823.7 E_pod=990.8 F_batchattn=1212.4 G_fa_varlen=749.7
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 512
+  t_prefill=454.0 t_decode_tc=54.7 t_decode_cc=59.7 A_seq_tc=508.0 B_seq_cc=511.6 C_streams_tc=468.6 D_streams_cc=507.2 E_pod=837.6 F_batchattn=831.2 G_fa_varlen=460.4
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 1024
+  t_prefill=452.8 t_decode_tc=97.5 t_decode_cc=105.8 A_seq_tc=551.2 B_seq_cc=558.4 C_streams_tc=511.0 D_streams_cc=559.7 E_pod=857.3 F_batchattn=872.0 G_fa_varlen=502.9
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 2048
+  t_prefill=451.1 t_decode_tc=183.3 t_decode_cc=198.6 A_seq_tc=638.1 B_seq_cc=650.4 C_streams_tc=592.0 D_streams_cc=661.7 E_pod=898.7 F_batchattn=968.8 G_fa_varlen=585.7
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 4096
+  t_prefill=451.2 t_decode_tc=356.7 t_decode_cc=383.8 A_seq_tc=811.7 B_seq_cc=836.1 C_streams_tc=770.3 D_streams_cc=863.3 E_pod=982.6 F_batchattn=1208.9 G_fa_varlen=753.8
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 8192
+  t_prefill=454.1 t_decode_tc=708.6 t_decode_cc=741.2 A_seq_tc=1161.6 B_seq_cc=1207.7 C_streams_tc=1123.0 D_streams_cc=1277.1 E_pod=1160.4 F_batchattn=1439.6 G_fa_varlen=1094.9
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 16384
+  t_prefill=452.8 t_decode_tc=1405.9 t_decode_cc=1484.2 A_seq_tc=1861.7 B_seq_cc=1963.2 C_streams_tc=1819.5 D_streams_cc=2094.2 E_pod=1523.0 F_batchattn=2099.5 G_fa_varlen=1782.7
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 512
+  t_prefill=459.5 t_decode_tc=99.6 t_decode_cc=99.1 A_seq_tc=553.9 B_seq_cc=551.9 C_streams_tc=514.6 D_streams_cc=551.6 E_pod=863.4 F_batchattn=872.5 G_fa_varlen=506.5
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 1024
+  t_prefill=452.9 t_decode_tc=185.0 t_decode_cc=190.8 A_seq_tc=640.5 B_seq_cc=643.8 C_streams_tc=599.1 D_streams_cc=653.4 E_pod=902.7 F_batchattn=968.6 G_fa_varlen=591.9
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 2048
+  t_prefill=453.3 t_decode_tc=357.4 t_decode_cc=372.7 A_seq_tc=811.2 B_seq_cc=830.2 C_streams_tc=773.4 D_streams_cc=861.2 E_pod=992.2 F_batchattn=1217.1 G_fa_varlen=760.9
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 4096
+  t_prefill=452.2 t_decode_tc=705.7 t_decode_cc=728.7 A_seq_tc=1161.2 B_seq_cc=1194.4 C_streams_tc=1121.5 D_streams_cc=1271.0 E_pod=1167.1 F_batchattn=1437.4 G_fa_varlen=1098.7
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 8192
+  t_prefill=454.1 t_decode_tc=1400.4 t_decode_cc=1449.5 A_seq_tc=1857.2 B_seq_cc=1949.1 C_streams_tc=1809.1 D_streams_cc=2089.3 E_pod=1547.8 F_batchattn=2097.0 G_fa_varlen=1789.4
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 16384
+  t_prefill=453.3 t_decode_tc=2804.4 t_decode_cc=2977.8 A_seq_tc=3261.2 B_seq_cc=3474.9 C_streams_tc=3214.0 D_streams_cc=3708.7 E_pod=2932.1 F_batchattn=3447.6 G_fa_varlen=3177.1
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 512
+  t_prefill=916.1 t_decode_tc=16.3 t_decode_cc=18.0 A_seq_tc=902.4 B_seq_cc=922.7 C_streams_tc=890.2 D_streams_cc=894.2 E_pod=1610.9 F_batchattn=1574.9 G_fa_varlen=795.6
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 1024
+  t_prefill=878.8 t_decode_tc=34.3 t_decode_cc=32.6 A_seq_tc=930.7 B_seq_cc=919.8 C_streams_tc=895.6 D_streams_cc=891.6 E_pod=1611.5 F_batchattn=1593.6 G_fa_varlen=806.2
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 2048
+  t_prefill=876.8 t_decode_tc=56.8 t_decode_cc=58.6 A_seq_tc=943.5 B_seq_cc=952.7 C_streams_tc=909.6 D_streams_cc=922.6 E_pod=1610.2 F_batchattn=1538.7 G_fa_varlen=827.6
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 4096
+  t_prefill=882.3 t_decode_tc=99.8 t_decode_cc=103.3 A_seq_tc=980.5 B_seq_cc=1009.2 C_streams_tc=907.3 D_streams_cc=973.0 E_pod=1616.1 F_batchattn=1498.4 G_fa_varlen=869.3
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 8192
+  t_prefill=889.3 t_decode_tc=186.7 t_decode_cc=194.2 A_seq_tc=1066.7 B_seq_cc=1084.6 C_streams_tc=984.0 D_streams_cc=1073.8 E_pod=1633.4 F_batchattn=1562.8 G_fa_varlen=953.5
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 16384
+  t_prefill=881.3 t_decode_tc=362.3 t_decode_cc=374.3 A_seq_tc=1239.9 B_seq_cc=1271.6 C_streams_tc=1167.4 D_streams_cc=1286.9 E_pod=1701.4 F_batchattn=1725.2 G_fa_varlen=1130.5
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 512
+  t_prefill=888.6 t_decode_tc=55.1 t_decode_cc=59.8 A_seq_tc=933.6 B_seq_cc=944.8 C_streams_tc=895.9 D_streams_cc=928.5 E_pod=1628.7 F_batchattn=1539.7 G_fa_varlen=839.7
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 1024
+  t_prefill=882.2 t_decode_tc=97.7 t_decode_cc=106.3 A_seq_tc=982.8 B_seq_cc=1006.1 C_streams_tc=912.2 D_streams_cc=987.5 E_pod=1645.7 F_batchattn=1503.8 G_fa_varlen=874.0
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 2048
+  t_prefill=883.8 t_decode_tc=183.6 t_decode_cc=200.3 A_seq_tc=1067.7 B_seq_cc=1083.4 C_streams_tc=989.8 D_streams_cc=1098.5 E_pod=1671.4 F_batchattn=1544.2 G_fa_varlen=958.1
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 4096
+  t_prefill=884.4 t_decode_tc=357.0 t_decode_cc=383.3 A_seq_tc=1238.5 B_seq_cc=1275.7 C_streams_tc=1176.1 D_streams_cc=1302.2 E_pod=1734.8 F_batchattn=1712.5 G_fa_varlen=1128.5
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 8192
+  t_prefill=892.2 t_decode_tc=708.9 t_decode_cc=739.6 A_seq_tc=1590.9 B_seq_cc=1664.9 C_streams_tc=1508.5 D_streams_cc=1717.6 E_pod=1902.8 F_batchattn=2055.3 G_fa_varlen=1480.9
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 16384
+  t_prefill=881.3 t_decode_tc=1406.8 t_decode_cc=1489.3 A_seq_tc=2287.1 B_seq_cc=2409.1 C_streams_tc=2203.2 D_streams_cc=2545.4 E_pod=2263.4 F_batchattn=2721.7 G_fa_varlen=2166.0
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 512
+  t_prefill=882.6 t_decode_tc=99.6 t_decode_cc=99.8 A_seq_tc=982.1 B_seq_cc=991.2 C_streams_tc=914.8 D_streams_cc=974.1 E_pod=1650.8 F_batchattn=1508.8 G_fa_varlen=881.6
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 1024
+  t_prefill=883.0 t_decode_tc=185.4 t_decode_cc=192.4 A_seq_tc=1072.8 B_seq_cc=1078.0 C_streams_tc=1004.4 D_streams_cc=1082.3 E_pod=1680.5 F_batchattn=1545.6 G_fa_varlen=961.6
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 2048
+  t_prefill=886.0 t_decode_tc=357.2 t_decode_cc=380.1 A_seq_tc=1240.6 B_seq_cc=1274.4 C_streams_tc=1179.1 D_streams_cc=1300.3 E_pod=1746.4 F_batchattn=1705.1 G_fa_varlen=1131.9
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 4096
+  t_prefill=910.2 t_decode_tc=705.6 t_decode_cc=734.6 A_seq_tc=1588.1 B_seq_cc=1678.1 C_streams_tc=1508.1 D_streams_cc=1713.7 E_pod=1903.1 F_batchattn=2052.9 G_fa_varlen=1482.8
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 8192
+  t_prefill=886.2 t_decode_tc=1401.9 t_decode_cc=1449.0 A_seq_tc=2281.2 B_seq_cc=2427.1 C_streams_tc=2197.7 D_streams_cc=2550.7 E_pod=2273.5 F_batchattn=2730.5 G_fa_varlen=2178.9
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 16384
+  t_prefill=887.0 t_decode_tc=2801.9 t_decode_cc=2975.4 A_seq_tc=3683.8 B_seq_cc=3979.2 C_streams_tc=3593.0 D_streams_cc=4196.4 E_pod=3090.1 F_batchattn=4096.7 G_fa_varlen=3576.8
+wrote h100_mixed_pctx16k.csv
+root@73281012ddd6:/workspace# python mixed_bench.py --prefill_ctx 16384 --out h100_pctx16k_v2.csv 2>&1 | tee h100_pctx16k_v2_log.txt
+
+gpu: NVIDIA H100 80GB HBM3 torch: 2.14.0+cu130 cuda: 13.0 flashinfer: 0.7.3
+vllm: 0.34.0
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 512
+  t_prefill=229.1 t_decode_tc=15.7 t_decode_cc=17.4 A_seq_tc=254.7 B_seq_cc=250.5 C_streams_tc=241.9 D_streams_cc=260.3 E_pod=555.4 F_batchattn=416.6 G_fa_varlen=226.2
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 1024
+  t_prefill=228.5 t_decode_tc=33.6 t_decode_cc=32.0 A_seq_tc=267.0 B_seq_cc=262.5 C_streams_tc=250.2 D_streams_cc=261.7 E_pod=557.9 F_batchattn=426.7 G_fa_varlen=237.5
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 2048
+  t_prefill=228.6 t_decode_tc=55.7 t_decode_cc=57.9 A_seq_tc=288.5 B_seq_cc=287.4 C_streams_tc=271.2 D_streams_cc=284.4 E_pod=566.7 F_batchattn=459.5 G_fa_varlen=258.2
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 4096
+  t_prefill=228.1 t_decode_tc=99.3 t_decode_cc=102.9 A_seq_tc=334.3 B_seq_cc=334.3 C_streams_tc=314.5 D_streams_cc=329.8 E_pod=581.0 F_batchattn=514.4 G_fa_varlen=299.8
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 8192
+  t_prefill=229.1 t_decode_tc=186.9 t_decode_cc=193.3 A_seq_tc=421.5 B_seq_cc=425.4 C_streams_tc=402.9 D_streams_cc=422.1 E_pod=606.9 F_batchattn=649.6 G_fa_varlen=385.3
+chunk 512 prefill_ctx 16384 decode_bs 16 decode_ctx 16384
+  t_prefill=228.8 t_decode_tc=362.0 t_decode_cc=377.2 A_seq_tc=596.5 B_seq_cc=609.8 C_streams_tc=575.3 D_streams_cc=604.5 E_pod=660.3 F_batchattn=747.5 G_fa_varlen=555.0
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 512
+  t_prefill=229.3 t_decode_tc=54.5 t_decode_cc=59.6 A_seq_tc=288.6 B_seq_cc=291.0 C_streams_tc=270.3 D_streams_cc=291.4 E_pod=564.3 F_batchattn=460.6 G_fa_varlen=264.0
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 1024
+  t_prefill=229.5 t_decode_tc=97.4 t_decode_cc=105.8 A_seq_tc=331.4 B_seq_cc=337.8 C_streams_tc=310.9 D_streams_cc=342.6 E_pod=579.7 F_batchattn=514.7 G_fa_varlen=306.1
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 2048
+  t_prefill=228.8 t_decode_tc=183.0 t_decode_cc=198.3 A_seq_tc=417.2 B_seq_cc=429.1 C_streams_tc=394.6 D_streams_cc=443.6 E_pod=607.3 F_batchattn=646.0 G_fa_varlen=389.4
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 4096
+  t_prefill=228.9 t_decode_tc=356.6 t_decode_cc=375.7 A_seq_tc=590.9 B_seq_cc=613.2 C_streams_tc=569.8 D_streams_cc=646.9 E_pod=658.3 F_batchattn=750.5 G_fa_varlen=555.9
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 8192
+  t_prefill=229.2 t_decode_tc=708.2 t_decode_cc=737.4 A_seq_tc=943.2 B_seq_cc=982.7 C_streams_tc=922.5 D_streams_cc=1049.9 E_pod=779.5 F_batchattn=936.9 G_fa_varlen=895.9
+chunk 512 prefill_ctx 16384 decode_bs 64 decode_ctx 16384
+  t_prefill=229.5 t_decode_tc=1405.1 t_decode_cc=1452.1 A_seq_tc=1642.0 B_seq_cc=1724.6 C_streams_tc=1620.0 D_streams_cc=1863.7 E_pod=1462.7 F_batchattn=1552.8 G_fa_varlen=1590.7
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 512
+  t_prefill=231.9 t_decode_tc=99.6 t_decode_cc=99.2 A_seq_tc=334.3 B_seq_cc=331.4 C_streams_tc=316.9 D_streams_cc=336.5 E_pod=583.0 F_batchattn=513.2 G_fa_varlen=310.7
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 1024
+  t_prefill=229.1 t_decode_tc=185.0 t_decode_cc=191.0 A_seq_tc=419.6 B_seq_cc=422.2 C_streams_tc=399.7 D_streams_cc=436.8 E_pod=609.4 F_batchattn=640.0 G_fa_varlen=395.3
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 2048
+  t_prefill=229.6 t_decode_tc=357.2 t_decode_cc=368.2 A_seq_tc=591.8 B_seq_cc=610.4 C_streams_tc=571.0 D_streams_cc=642.2 E_pod=664.6 F_batchattn=747.8 G_fa_varlen=563.1
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 4096
+  t_prefill=229.9 t_decode_tc=705.4 t_decode_cc=728.1 A_seq_tc=940.5 B_seq_cc=976.3 C_streams_tc=919.7 D_streams_cc=1048.0 E_pod=799.0 F_batchattn=948.0 G_fa_varlen=901.4
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 8192
+  t_prefill=230.7 t_decode_tc=1400.5 t_decode_cc=1447.6 A_seq_tc=1636.9 B_seq_cc=1722.1 C_streams_tc=1615.0 D_streams_cc=1860.4 E_pod=1472.6 F_batchattn=1507.1 G_fa_varlen=1587.1
+chunk 512 prefill_ctx 16384 decode_bs 128 decode_ctx 16384
+  t_prefill=230.4 t_decode_tc=2803.0 t_decode_cc=2965.9 A_seq_tc=3040.5 B_seq_cc=3238.6 C_streams_tc=3014.5 D_streams_cc=3467.6 E_pod=2870.9 F_batchattn=2902.9 G_fa_varlen=2974.7
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 512
+  t_prefill=458.0 t_decode_tc=16.2 t_decode_cc=18.0 A_seq_tc=478.1 B_seq_cc=474.8 C_streams_tc=459.1 D_streams_cc=459.6 E_pod=825.5 F_batchattn=823.0 G_fa_varlen=423.6
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 1024
+  t_prefill=452.0 t_decode_tc=34.3 t_decode_cc=32.6 A_seq_tc=490.3 B_seq_cc=486.0 C_streams_tc=460.7 D_streams_cc=477.0 E_pod=837.9 F_batchattn=821.3 G_fa_varlen=435.6
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 2048
+  t_prefill=453.0 t_decode_tc=56.5 t_decode_cc=58.2 A_seq_tc=512.3 B_seq_cc=513.0 C_streams_tc=471.4 D_streams_cc=500.5 E_pod=844.0 F_batchattn=836.0 G_fa_varlen=456.1
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 4096
+  t_prefill=453.3 t_decode_tc=99.7 t_decode_cc=102.9 A_seq_tc=555.4 B_seq_cc=553.9 C_streams_tc=511.6 D_streams_cc=547.7 E_pod=855.3 F_batchattn=866.2 G_fa_varlen=497.3
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 8192
+  t_prefill=451.2 t_decode_tc=186.2 t_decode_cc=193.1 A_seq_tc=642.5 B_seq_cc=645.9 C_streams_tc=598.0 D_streams_cc=640.5 E_pod=893.2 F_batchattn=962.6 G_fa_varlen=581.4
+chunk 1024 prefill_ctx 16384 decode_bs 16 decode_ctx 16384
+  t_prefill=451.1 t_decode_tc=361.4 t_decode_cc=377.1 A_seq_tc=818.0 B_seq_cc=835.6 C_streams_tc=776.2 D_streams_cc=826.5 E_pod=989.4 F_batchattn=1213.1 G_fa_varlen=751.5
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 512
+  t_prefill=453.3 t_decode_tc=54.8 t_decode_cc=59.6 A_seq_tc=509.2 B_seq_cc=512.0 C_streams_tc=470.7 D_streams_cc=507.7 E_pod=835.7 F_batchattn=828.7 G_fa_varlen=461.1
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 1024
+  t_prefill=452.7 t_decode_tc=97.5 t_decode_cc=105.7 A_seq_tc=551.8 B_seq_cc=558.2 C_streams_tc=512.1 D_streams_cc=559.9 E_pod=850.7 F_batchattn=865.2 G_fa_varlen=503.5
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 2048
+  t_prefill=451.5 t_decode_tc=183.1 t_decode_cc=198.5 A_seq_tc=637.4 B_seq_cc=650.6 C_streams_tc=593.4 D_streams_cc=660.6 E_pod=893.3 F_batchattn=963.6 G_fa_varlen=586.3
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 4096
+  t_prefill=453.9 t_decode_tc=356.6 t_decode_cc=385.5 A_seq_tc=811.2 B_seq_cc=833.6 C_streams_tc=769.2 D_streams_cc=869.6 E_pod=975.1 F_batchattn=1212.1 G_fa_varlen=755.4
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 8192
+  t_prefill=453.5 t_decode_tc=708.1 t_decode_cc=753.8 A_seq_tc=1163.9 B_seq_cc=1210.9 C_streams_tc=1122.6 D_streams_cc=1278.3 E_pod=1156.5 F_batchattn=1437.8 G_fa_varlen=1095.7
+chunk 1024 prefill_ctx 16384 decode_bs 64 decode_ctx 16384
+  t_prefill=454.3 t_decode_tc=1405.3 t_decode_cc=1454.0 A_seq_tc=1862.1 B_seq_cc=1953.7 C_streams_tc=1819.6 D_streams_cc=2096.6 E_pod=1518.0 F_batchattn=2094.7 G_fa_varlen=1784.1
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 512
+  t_prefill=457.4 t_decode_tc=99.6 t_decode_cc=99.2 A_seq_tc=555.7 B_seq_cc=552.4 C_streams_tc=515.6 D_streams_cc=553.6 E_pod=860.1 F_batchattn=864.9 G_fa_varlen=507.4
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 1024
+  t_prefill=452.3 t_decode_tc=184.9 t_decode_cc=190.6 A_seq_tc=640.4 B_seq_cc=643.8 C_streams_tc=600.9 D_streams_cc=654.7 E_pod=898.3 F_batchattn=963.5 G_fa_varlen=592.5
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 2048
+  t_prefill=452.1 t_decode_tc=357.3 t_decode_cc=375.2 A_seq_tc=813.2 B_seq_cc=827.2 C_streams_tc=773.7 D_streams_cc=861.3 E_pod=985.9 F_batchattn=1207.6 G_fa_varlen=762.1
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 4096
+  t_prefill=453.4 t_decode_tc=705.6 t_decode_cc=731.3 A_seq_tc=1162.2 B_seq_cc=1205.6 C_streams_tc=1120.2 D_streams_cc=1268.3 E_pod=1161.4 F_batchattn=1437.8 G_fa_varlen=1100.8
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 8192
+  t_prefill=455.6 t_decode_tc=1400.6 t_decode_cc=1449.1 A_seq_tc=1857.3 B_seq_cc=1945.5 C_streams_tc=1811.2 D_streams_cc=2089.1 E_pod=1544.3 F_batchattn=2082.6 G_fa_varlen=1790.0
+chunk 1024 prefill_ctx 16384 decode_bs 128 decode_ctx 16384
+  t_prefill=454.0 t_decode_tc=2803.8 t_decode_cc=3013.1 A_seq_tc=3260.7 B_seq_cc=3500.8 C_streams_tc=3214.7 D_streams_cc=3725.2 E_pod=2933.2 F_batchattn=3456.3 G_fa_varlen=3182.2
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 512
+  t_prefill=893.5 t_decode_tc=16.3 t_decode_cc=18.0 A_seq_tc=903.6 B_seq_cc=910.1 C_streams_tc=888.4 D_streams_cc=912.9 E_pod=1614.7 F_batchattn=1572.5 G_fa_varlen=797.2
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 1024
+  t_prefill=881.5 t_decode_tc=34.4 t_decode_cc=32.6 A_seq_tc=940.0 B_seq_cc=919.1 C_streams_tc=907.3 D_streams_cc=896.3 E_pod=1612.3 F_batchattn=1591.8 G_fa_varlen=808.8
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 2048
+  t_prefill=881.7 t_decode_tc=56.5 t_decode_cc=58.3 A_seq_tc=943.7 B_seq_cc=944.1 C_streams_tc=905.5 D_streams_cc=917.1 E_pod=1613.1 F_batchattn=1544.3 G_fa_varlen=828.7
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 4096
+  t_prefill=880.4 t_decode_tc=99.8 t_decode_cc=103.3 A_seq_tc=982.3 B_seq_cc=988.3 C_streams_tc=914.2 D_streams_cc=971.2 E_pod=1618.1 F_batchattn=1500.3 G_fa_varlen=870.0
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 8192
+  t_prefill=887.9 t_decode_tc=186.5 t_decode_cc=195.2 A_seq_tc=1071.8 B_seq_cc=1093.6 C_streams_tc=987.3 D_streams_cc=1074.8 E_pod=1637.1 F_batchattn=1556.6 G_fa_varlen=959.3
+chunk 2048 prefill_ctx 16384 decode_bs 16 decode_ctx 16384
+  t_prefill=879.9 t_decode_tc=362.8 t_decode_cc=375.9 A_seq_tc=1244.5 B_seq_cc=1285.8 C_streams_tc=1166.7 D_streams_cc=1276.4 E_pod=1701.4 F_batchattn=1727.7 G_fa_varlen=1138.3
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 512
+  t_prefill=892.8 t_decode_tc=54.8 t_decode_cc=59.8 A_seq_tc=940.4 B_seq_cc=941.4 C_streams_tc=902.7 D_streams_cc=923.9 E_pod=1625.9 F_batchattn=1538.2 G_fa_varlen=833.9
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 1024
+  t_prefill=884.1 t_decode_tc=97.8 t_decode_cc=106.2 A_seq_tc=983.0 B_seq_cc=993.8 C_streams_tc=908.3 D_streams_cc=1002.3 E_pod=1639.3 F_batchattn=1503.4 G_fa_varlen=877.7
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 2048
+  t_prefill=881.4 t_decode_tc=183.3 t_decode_cc=200.9 A_seq_tc=1082.1 B_seq_cc=1091.8 C_streams_tc=988.3 D_streams_cc=1106.7 E_pod=1673.5 F_batchattn=1543.5 G_fa_varlen=959.8
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 4096
+  t_prefill=885.2 t_decode_tc=357.2 t_decode_cc=382.2 A_seq_tc=1241.8 B_seq_cc=1273.0 C_streams_tc=1157.7 D_streams_cc=1303.9 E_pod=1743.7 F_batchattn=1710.8 G_fa_varlen=1127.5
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 8192
+  t_prefill=885.4 t_decode_tc=709.4 t_decode_cc=738.3 A_seq_tc=1593.6 B_seq_cc=1660.4 C_streams_tc=1515.8 D_streams_cc=1727.2 E_pod=1907.0 F_batchattn=2054.6 G_fa_varlen=1490.2
+chunk 2048 prefill_ctx 16384 decode_bs 64 decode_ctx 16384
+  t_prefill=887.6 t_decode_tc=1407.5 t_decode_cc=1496.7 A_seq_tc=2290.1 B_seq_cc=2458.7 C_streams_tc=2206.5 D_streams_cc=2564.5 E_pod=2265.4 F_batchattn=2723.7 G_fa_varlen=2185.0
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 512
+  t_prefill=887.4 t_decode_tc=99.6 t_decode_cc=99.0 A_seq_tc=1006.3 B_seq_cc=985.6 C_streams_tc=955.9 D_streams_cc=989.0 E_pod=1651.2 F_batchattn=1504.2 G_fa_varlen=880.9
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 1024
+  t_prefill=884.6 t_decode_tc=185.6 t_decode_cc=192.7 A_seq_tc=1066.1 B_seq_cc=1082.8 C_streams_tc=991.0 D_streams_cc=1080.2 E_pod=1683.0 F_batchattn=1543.5 G_fa_varlen=961.7
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 2048
+  t_prefill=877.3 t_decode_tc=357.0 t_decode_cc=370.5 A_seq_tc=1238.5 B_seq_cc=1262.1 C_streams_tc=1162.5 D_streams_cc=1306.2 E_pod=1746.2 F_batchattn=1702.9 G_fa_varlen=1132.9
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 4096
+  t_prefill=880.4 t_decode_tc=705.4 t_decode_cc=750.8 A_seq_tc=1588.2 B_seq_cc=1643.1 C_streams_tc=1500.0 D_streams_cc=1705.9 E_pod=1911.8 F_batchattn=2050.5 G_fa_varlen=1483.6
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 8192
+  t_prefill=879.3 t_decode_tc=1400.7 t_decode_cc=1486.4 A_seq_tc=2283.7 B_seq_cc=2415.4 C_streams_tc=2195.5 D_streams_cc=2539.3 E_pod=2258.9 F_batchattn=2695.3 G_fa_varlen=2169.6
+chunk 2048 prefill_ctx 16384 decode_bs 128 decode_ctx 16384
+  t_prefill=882.2 t_decode_tc=2800.6 t_decode_cc=2965.8 A_seq_tc=3679.4 B_seq_cc=3940.5 C_streams_tc=3588.5 D_streams_cc=4193.4 E_pod=3087.2 F_batchattn=4073.1 G_fa_varlen=3577.6
+wrote h100_pctx16k_v2.csv
+root@73281012ddd6:/workspace# python mixed_bench.py --prefill_ctx 4096 --chunks 512,1024,2048 --out h100_pctx4k.csv 2>&1 | tee h100_pctx4k_log.txt
+gpu: NVIDIA H100 80GB HBM3 torch: 2.14.0+cu130 cuda: 13.0 flashinfer: 0.7.3
+vllm: 0.34.0
+chunk 512 prefill_ctx 4096 decode_bs 16 decode_ctx 512
+
+  t_prefill=62.3 t_decode_tc=15.7 t_decode_cc=17.5 A_seq_tc=88.8 B_seq_cc=84.7 C_streams_tc=82.7 D_streams_cc=93.5 E_pod=154.1 F_batchattn=150.7 G_fa_varlen=77.4
+chunk 512 prefill_ctx 4096 decode_bs 16 decode_ctx 1024
+  t_prefill=63.7 t_decode_tc=33.5 t_decode_cc=32.1 A_seq_tc=100.0 B_seq_cc=97.7 C_streams_tc=94.3 D_streams_cc=98.5 E_pod=161.4 F_batchattn=168.0 G_fa_varlen=88.7
+chunk 512 prefill_ctx 4096 decode_bs 16 decode_ctx 2048
+  t_prefill=63.4 t_decode_tc=55.5 t_decode_cc=57.4 A_seq_tc=121.3 B_seq_cc=122.6 C_streams_tc=115.1 D_streams_cc=121.6 E_pod=170.3 F_batchattn=195.3 G_fa_varlen=110.0
+chunk 512 prefill_ctx 4096 decode_bs 16 decode_ctx 4096
+  t_prefill=62.8 t_decode_tc=99.1 t_decode_cc=102.4 A_seq_tc=165.2 B_seq_cc=168.4 C_streams_tc=158.1 D_streams_cc=167.1 E_pod=183.4 F_batchattn=217.6 G_fa_varlen=153.0
+chunk 512 prefill_ctx 4096 decode_bs 16 decode_ctx 8192
+  t_prefill=62.9 t_decode_tc=186.0 t_decode_cc=193.4 A_seq_tc=252.3 B_seq_cc=260.9 C_streams_tc=245.0 D_streams_cc=258.3 E_pod=211.0 F_batchattn=285.3 G_fa_varlen=239.3
+chunk 512 prefill_ctx 4096 decode_bs 16 decode_ctx 16384
+  t_prefill=63.0 t_decode_tc=360.4 t_decode_cc=373.5 A_seq_tc=427.9 B_seq_cc=444.2 C_streams_tc=420.9 D_streams_cc=441.6 E_pod=392.2 F_batchattn=392.2 G_fa_varlen=414.4
+chunk 512 prefill_ctx 4096 decode_bs 64 decode_ctx 512
+  t_prefill=63.0 t_decode_tc=54.3 t_decode_cc=59.6 A_seq_tc=121.2 B_seq_cc=125.4 C_streams_tc=111.7 D_streams_cc=128.4 E_pod=166.7 F_batchattn=200.6 G_fa_varlen=114.8
+chunk 512 prefill_ctx 4096 decode_bs 64 decode_ctx 1024
+  t_prefill=62.8 t_decode_tc=97.0 t_decode_cc=105.2 A_seq_tc=163.3 B_seq_cc=170.6 C_streams_tc=154.4 D_streams_cc=179.2 E_pod=181.9 F_batchattn=217.2 G_fa_varlen=156.9
+chunk 512 prefill_ctx 4096 decode_bs 64 decode_ctx 2048
+  t_prefill=62.8 t_decode_tc=182.9 t_decode_cc=197.2 A_seq_tc=249.1 B_seq_cc=262.3 C_streams_tc=240.7 D_streams_cc=280.2 E_pod=217.3 F_batchattn=275.6 G_fa_varlen=241.4
+chunk 512 prefill_ctx 4096 decode_bs 64 decode_ctx 4096
+  t_prefill=62.7 t_decode_tc=356.5 t_decode_cc=382.6 A_seq_tc=423.3 B_seq_cc=448.2 C_streams_tc=414.5 D_streams_cc=484.9 E_pod=381.9 F_batchattn=396.5 G_fa_varlen=409.1
+chunk 512 prefill_ctx 4096 decode_bs 64 decode_ctx 8192
+  t_prefill=63.5 t_decode_tc=708.9 t_decode_cc=736.2 A_seq_tc=776.1 B_seq_cc=816.0 C_streams_tc=767.5 D_streams_cc=892.1 E_pod=736.5 F_batchattn=728.5 G_fa_varlen=748.4
+chunk 512 prefill_ctx 4096 decode_bs 64 decode_ctx 16384
+  t_prefill=63.4 t_decode_tc=1405.5 t_decode_cc=1485.8 A_seq_tc=1473.3 B_seq_cc=1555.0 C_streams_tc=1463.9 D_streams_cc=1691.7 E_pod=1437.8 F_batchattn=1428.4 G_fa_varlen=1438.1
+chunk 512 prefill_ctx 4096 decode_bs 128 decode_ctx 512
+  t_prefill=64.2 t_decode_tc=99.2 t_decode_cc=98.4 A_seq_tc=165.3 B_seq_cc=164.6 C_streams_tc=156.7 D_streams_cc=170.9 E_pod=183.7 F_batchattn=224.4 G_fa_varlen=161.2
+chunk 512 prefill_ctx 4096 decode_bs 128 decode_ctx 1024
+  t_prefill=63.0 t_decode_tc=184.9 t_decode_cc=189.3 A_seq_tc=251.1 B_seq_cc=256.3 C_streams_tc=242.3 D_streams_cc=274.3 E_pod=229.9 F_batchattn=267.8 G_fa_varlen=245.9
+chunk 512 prefill_ctx 4096 decode_bs 128 decode_ctx 2048
+  t_prefill=62.8 t_decode_tc=356.5 t_decode_cc=368.4 A_seq_tc=423.2 B_seq_cc=441.4 C_streams_tc=414.5 D_streams_cc=477.6 E_pod=394.2 F_batchattn=387.9 G_fa_varlen=414.1
+chunk 512 prefill_ctx 4096 decode_bs 128 decode_ctx 4096
+  t_prefill=63.8 t_decode_tc=706.5 t_decode_cc=728.6 A_seq_tc=772.2 B_seq_cc=809.2 C_streams_tc=763.6 D_streams_cc=884.0 E_pod=733.5 F_batchattn=747.3 G_fa_varlen=752.0
+chunk 512 prefill_ctx 4096 decode_bs 128 decode_ctx 8192
+  t_prefill=63.0 t_decode_tc=1404.0 t_decode_cc=1442.7 A_seq_tc=1471.0 B_seq_cc=1547.8 C_streams_tc=1461.9 D_streams_cc=1652.0 E_pod=1460.5 F_batchattn=1435.9 G_fa_varlen=1434.3
+chunk 512 prefill_ctx 4096 decode_bs 128 decode_ctx 16384
+  t_prefill=65.0 t_decode_tc=2795.3 t_decode_cc=3000.4 A_seq_tc=2861.6 B_seq_cc=3046.6 C_streams_tc=2854.0 D_streams_cc=3268.9 E_pod=2846.8 F_batchattn=2824.4 G_fa_varlen=2782.0
+chunk 1024 prefill_ctx 4096 decode_bs 16 decode_ctx 512
+  t_prefill=121.3 t_decode_tc=16.1 t_decode_cc=18.1 A_seq_tc=151.3 B_seq_cc=146.0 C_streams_tc=128.4 D_streams_cc=143.6 E_pod=225.7 F_batchattn=252.7 G_fa_varlen=121.0
+chunk 1024 prefill_ctx 4096 decode_bs 16 decode_ctx 1024
+  t_prefill=121.9 t_decode_tc=34.1 t_decode_cc=32.5 A_seq_tc=163.0 B_seq_cc=157.6 C_streams_tc=139.2 D_streams_cc=149.9 E_pod=230.9 F_batchattn=255.0 G_fa_varlen=132.4
+chunk 1024 prefill_ctx 4096 decode_bs 16 decode_ctx 2048
+  t_prefill=121.2 t_decode_tc=55.9 t_decode_cc=57.7 A_seq_tc=183.5 B_seq_cc=182.7 C_streams_tc=162.0 D_streams_cc=173.9 E_pod=239.4 F_batchattn=279.8 G_fa_varlen=153.9
+chunk 1024 prefill_ctx 4096 decode_bs 16 decode_ctx 4096
+  t_prefill=122.1 t_decode_tc=99.6 t_decode_cc=103.0 A_seq_tc=227.2 B_seq_cc=228.3 C_streams_tc=205.4 D_streams_cc=222.3 E_pod=260.8 F_batchattn=335.0 G_fa_varlen=197.1
+chunk 1024 prefill_ctx 4096 decode_bs 16 decode_ctx 8192
+  t_prefill=121.5 t_decode_tc=186.0 t_decode_cc=193.2 A_seq_tc=313.1 B_seq_cc=320.6 C_streams_tc=292.6 D_streams_cc=314.7 E_pod=302.0 F_batchattn=361.1 G_fa_varlen=284.2
+chunk 1024 prefill_ctx 4096 decode_bs 16 decode_ctx 16384
+  t_prefill=121.0 t_decode_tc=360.8 t_decode_cc=374.6 A_seq_tc=488.3 B_seq_cc=504.7 C_streams_tc=467.7 D_streams_cc=494.9 E_pod=400.8 F_batchattn=519.7 G_fa_varlen=456.5
+chunk 1024 prefill_ctx 4096 decode_bs 64 decode_ctx 512
+  t_prefill=121.2 t_decode_tc=54.4 t_decode_cc=59.6 A_seq_tc=181.2 B_seq_cc=184.1 C_streams_tc=157.6 D_streams_cc=179.8 E_pod=238.1 F_batchattn=279.0 G_fa_varlen=159.0
+chunk 1024 prefill_ctx 4096 decode_bs 64 decode_ctx 1024
+  t_prefill=121.5 t_decode_tc=97.0 t_decode_cc=105.6 A_seq_tc=224.2 B_seq_cc=231.1 C_streams_tc=201.8 D_streams_cc=231.6 E_pod=259.9 F_batchattn=340.9 G_fa_varlen=199.9
+chunk 1024 prefill_ctx 4096 decode_bs 64 decode_ctx 2048
+  t_prefill=121.7 t_decode_tc=182.9 t_decode_cc=198.7 A_seq_tc=310.4 B_seq_cc=323.3 C_streams_tc=288.0 D_streams_cc=332.6 E_pod=301.2 F_batchattn=360.2 G_fa_varlen=284.4
+chunk 1024 prefill_ctx 4096 decode_bs 64 decode_ctx 4096
+  t_prefill=120.9 t_decode_tc=356.8 t_decode_cc=379.4 A_seq_tc=483.9 B_seq_cc=507.4 C_streams_tc=462.7 D_streams_cc=536.8 E_pod=403.9 F_batchattn=514.7 G_fa_varlen=452.6
+chunk 1024 prefill_ctx 4096 decode_bs 64 decode_ctx 8192
+  t_prefill=121.8 t_decode_tc=709.0 t_decode_cc=741.1 A_seq_tc=836.8 B_seq_cc=875.0 C_streams_tc=814.5 D_streams_cc=940.4 E_pod=748.1 F_batchattn=868.4 G_fa_varlen=789.9
+chunk 1024 prefill_ctx 4096 decode_bs 64 decode_ctx 16384
+  t_prefill=121.2 t_decode_tc=1406.1 t_decode_cc=1453.9 A_seq_tc=1536.1 B_seq_cc=1617.4 C_streams_tc=1513.6 D_streams_cc=1745.9 E_pod=1450.6 F_batchattn=1568.1 G_fa_varlen=1476.3
+chunk 1024 prefill_ctx 4096 decode_bs 128 decode_ctx 512
+  t_prefill=124.0 t_decode_tc=99.3 t_decode_cc=98.9 A_seq_tc=225.5 B_seq_cc=223.6 C_streams_tc=201.6 D_streams_cc=224.3 E_pod=267.2 F_batchattn=335.4 G_fa_varlen=205.6
+chunk 1024 prefill_ctx 4096 decode_bs 128 decode_ctx 1024
+  t_prefill=121.9 t_decode_tc=184.7 t_decode_cc=191.4 A_seq_tc=312.5 B_seq_cc=316.7 C_streams_tc=288.3 D_streams_cc=325.9 E_pod=308.2 F_batchattn=359.4 G_fa_varlen=288.6
+chunk 1024 prefill_ctx 4096 decode_bs 128 decode_ctx 2048
+  t_prefill=121.2 t_decode_tc=356.8 t_decode_cc=376.7 A_seq_tc=484.3 B_seq_cc=500.8 C_streams_tc=462.3 D_streams_cc=529.6 E_pod=415.5 F_batchattn=515.1 G_fa_varlen=456.8
+chunk 1024 prefill_ctx 4096 decode_bs 128 decode_ctx 4096
+  t_prefill=122.2 t_decode_tc=706.2 t_decode_cc=744.4 A_seq_tc=834.4 B_seq_cc=870.7 C_streams_tc=810.9 D_streams_cc=937.0 E_pod=756.2 F_batchattn=868.8 G_fa_varlen=793.5
+chunk 1024 prefill_ctx 4096 decode_bs 128 decode_ctx 8192
+  t_prefill=121.1 t_decode_tc=1407.0 t_decode_cc=1488.9 A_seq_tc=1534.7 B_seq_cc=1579.5 C_streams_tc=1511.3 D_streams_cc=1748.6 E_pod=1446.9 F_batchattn=1559.9 G_fa_varlen=1469.0
+chunk 1024 prefill_ctx 4096 decode_bs 128 decode_ctx 16384
+  t_prefill=120.8 t_decode_tc=2797.9 t_decode_cc=2984.7 A_seq_tc=2925.8 B_seq_cc=3102.7 C_streams_tc=2901.8 D_streams_cc=3336.3 E_pod=2845.0 F_batchattn=2947.3 G_fa_varlen=2819.8
+chunk 2048 prefill_ctx 4096 decode_bs 16 decode_ctx 512
+  t_prefill=214.8 t_decode_tc=16.2 t_decode_cc=18.1 A_seq_tc=238.2 B_seq_cc=234.1 C_streams_tc=214.5 D_streams_cc=215.1 E_pod=406.0 F_batchattn=412.6 G_fa_varlen=191.2
+chunk 2048 prefill_ctx 4096 decode_bs 16 decode_ctx 1024
+  t_prefill=209.3 t_decode_tc=34.2 t_decode_cc=32.7 A_seq_tc=248.6 B_seq_cc=246.2 C_streams_tc=214.0 D_streams_cc=225.0 E_pod=406.0 F_batchattn=400.1 G_fa_varlen=202.8
+chunk 2048 prefill_ctx 4096 decode_bs 16 decode_ctx 2048
+  t_prefill=210.6 t_decode_tc=56.1 t_decode_cc=57.7 A_seq_tc=271.2 B_seq_cc=270.8 C_streams_tc=233.6 D_streams_cc=252.9 E_pod=408.2 F_batchattn=383.6 G_fa_varlen=223.8
+chunk 2048 prefill_ctx 4096 decode_bs 16 decode_ctx 4096
+  t_prefill=210.0 t_decode_tc=99.5 t_decode_cc=103.0 A_seq_tc=314.4 B_seq_cc=315.9 C_streams_tc=279.5 D_streams_cc=306.6 E_pod=420.1 F_batchattn=375.5 G_fa_varlen=266.7
+chunk 2048 prefill_ctx 4096 decode_bs 16 decode_ctx 8192
+  t_prefill=209.4 t_decode_tc=185.9 t_decode_cc=193.4 A_seq_tc=400.4 B_seq_cc=408.2 C_streams_tc=367.6 D_streams_cc=399.6 E_pod=449.8 F_batchattn=451.0 G_fa_varlen=353.5
+chunk 2048 prefill_ctx 4096 decode_bs 16 decode_ctx 16384
+  t_prefill=210.2 t_decode_tc=360.4 t_decode_cc=378.5 A_seq_tc=575.9 B_seq_cc=593.6 C_streams_tc=544.4 D_streams_cc=580.5 E_pod=551.8 F_batchattn=627.7 G_fa_varlen=526.0
+chunk 2048 prefill_ctx 4096 decode_bs 64 decode_ctx 512
+  t_prefill=210.8 t_decode_tc=54.8 t_decode_cc=59.5 A_seq_tc=268.2 B_seq_cc=272.1 C_streams_tc=227.2 D_streams_cc=258.5 E_pod=416.1 F_batchattn=386.8 G_fa_varlen=229.2
+chunk 2048 prefill_ctx 4096 decode_bs 64 decode_ctx 1024
+  t_prefill=209.8 t_decode_tc=98.1 t_decode_cc=105.7 A_seq_tc=311.9 B_seq_cc=318.1 C_streams_tc=273.3 D_streams_cc=313.3 E_pod=434.8 F_batchattn=373.0 G_fa_varlen=270.1
+chunk 2048 prefill_ctx 4096 decode_bs 64 decode_ctx 2048
+  t_prefill=209.5 t_decode_tc=183.0 t_decode_cc=199.3 A_seq_tc=398.1 B_seq_cc=412.4 C_streams_tc=360.7 D_streams_cc=415.0 E_pod=467.6 F_batchattn=455.0 G_fa_varlen=353.7
+chunk 2048 prefill_ctx 4096 decode_bs 64 decode_ctx 4096
+  t_prefill=207.3 t_decode_tc=357.2 t_decode_cc=385.5 A_seq_tc=572.5 B_seq_cc=595.5 C_streams_tc=538.2 D_streams_cc=618.6 E_pod=542.6 F_batchattn=621.1 G_fa_varlen=522.4
+chunk 2048 prefill_ctx 4096 decode_bs 64 decode_ctx 8192
+  t_prefill=210.3 t_decode_tc=708.3 t_decode_cc=736.5 A_seq_tc=920.8 B_seq_cc=964.6 C_streams_tc=887.9 D_streams_cc=1025.4 E_pod=789.4 F_batchattn=976.2 G_fa_varlen=857.7
+chunk 2048 prefill_ctx 4096 decode_bs 64 decode_ctx 16384
+  t_prefill=210.7 t_decode_tc=1411.5 t_decode_cc=1462.9 A_seq_tc=1629.0 B_seq_cc=1710.2 C_streams_tc=1590.2 D_streams_cc=1832.3 E_pod=1499.8 F_batchattn=1674.7 G_fa_varlen=1532.6
+chunk 2048 prefill_ctx 4096 decode_bs 128 decode_ctx 512
+  t_prefill=220.9 t_decode_tc=99.8 t_decode_cc=99.1 A_seq_tc=314.6 B_seq_cc=311.2 C_streams_tc=272.7 D_streams_cc=306.9 E_pod=445.1 F_batchattn=375.7 G_fa_varlen=274.9
+chunk 2048 prefill_ctx 4096 decode_bs 128 decode_ctx 1024
+  t_prefill=209.8 t_decode_tc=184.8 t_decode_cc=191.3 A_seq_tc=399.6 B_seq_cc=405.0 C_streams_tc=360.1 D_streams_cc=407.7 E_pod=473.2 F_batchattn=452.8 G_fa_varlen=358.5
+chunk 2048 prefill_ctx 4096 decode_bs 128 decode_ctx 2048
+  t_prefill=208.2 t_decode_tc=358.6 t_decode_cc=376.7 A_seq_tc=573.7 B_seq_cc=589.4 C_streams_tc=538.4 D_streams_cc=608.7 E_pod=548.7 F_batchattn=626.6 G_fa_varlen=524.0
+chunk 2048 prefill_ctx 4096 decode_bs 128 decode_ctx 4096
+  t_prefill=210.4 t_decode_tc=706.5 t_decode_cc=731.0 A_seq_tc=922.4 B_seq_cc=957.2 C_streams_tc=885.8 D_streams_cc=1017.3 E_pod=786.8 F_batchattn=967.3 G_fa_varlen=861.5
+chunk 2048 prefill_ctx 4096 decode_bs 128 decode_ctx 8192
+  t_prefill=211.7 t_decode_tc=1403.1 t_decode_cc=1466.7 A_seq_tc=1619.9 B_seq_cc=1700.9 C_streams_tc=1585.1 D_streams_cc=1825.8 E_pod=1473.0 F_batchattn=1669.7 G_fa_varlen=1537.9
+chunk 2048 prefill_ctx 4096 decode_bs 128 decode_ctx 16384
+  t_prefill=211.3 t_decode_tc=2797.8 t_decode_cc=2976.1 A_seq_tc=3011.0 B_seq_cc=3228.9 C_streams_tc=2983.2 D_streams_cc=3444.0 E_pod=2874.2 F_batchattn=3055.9 G_fa_varlen=2879.0
+wrote h100_pctx4k.csv
+root@73281012ddd6:/workspace#

@@ -1,0 +1,22 @@
+rep 1 mode 0: Output token throughput (tok/s):         1267.42   
+rep 1 mode 1: Output token throughput (tok/s):         1294.65   
+[pod-dispatch] mode 1 steps 2600 mixed 1678 planned 1451 pod_layers 52236 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 0 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 122s
+rep 1 mode 4: Output token throughput (tok/s):         1328.14   
+[pod-dispatch] mode 4 steps 2600 mixed 1678 planned 1678 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 60948 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 190s
+rep 2 mode 4: Output token throughput (tok/s):         1324.86   
+[pod-dispatch] mode 4 steps 2600 mixed 1678 planned 1678 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 60948 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 115s
+rep 2 mode 1: Output token throughput (tok/s):         1307.91   
+[pod-dispatch] mode 1 steps 2600 mixed 1678 planned 1451 pod_layers 52236 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 0 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 192s
+rep 2 mode 0: Output token throughput (tok/s):         1268.49   
+rep 3 mode 0: Output token throughput (tok/s):         1270.59   
+rep 3 mode 1: Output token throughput (tok/s):         1305.40   
+[pod-dispatch] mode 1 steps 2600 mixed 1678 planned 1451 pod_layers 52236 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 0 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 116s
+rep 3 mode 4: Output token throughput (tok/s):         1329.38   
+[pod-dispatch] mode 4 steps 2600 mixed 1680 planned 1680 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 61020 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 188s
+results_v2/Qwen3-4B_mnbt1024_in8192_c48
+output_throughput   mode0:   1268.83 +-   1.61  mode1:   1302.65 +-   7.04 (+2.67%)  mode4:   1327.46 +-   2.33 (+4.62%)
+mean_tpot_ms        mode0:     32.97 +-   0.03  mode1:     31.89 +-   0.05 (-3.26%)  mode4:     31.43 +-   0.04 (-4.67%)
+median_tpot_ms      mode0:     35.50 +-   0.04  mode1:     34.19 +-   0.02 (-3.70%)  mode4:     33.74 +-   0.03 (-4.95%)
+mean_ttft_ms        mode0:   1759.57 +-  11.33  mode1:   1813.91 +-  79.59 (+3.09%)  mode4:   1697.24 +-  21.22 (-3.54%)
+median_ttft_ms      mode0:    577.62 +-   4.44  mode1:    573.45 +-  17.89 (-0.72%)  mode4:    537.38 +-   3.63 (-6.97%)
+mean_e2el_ms        mode0:  18607.31 +-  23.33  mode1:  18111.59 +-  96.60 (-2.66%)  mode4:  17758.60 +-  30.99 (-4.56%)

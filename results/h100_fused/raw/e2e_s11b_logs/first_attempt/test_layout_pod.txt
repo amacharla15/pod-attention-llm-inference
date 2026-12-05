@@ -1,0 +1,6 @@
+decodes first, 1 prefill: contig=True direct_out_tested=True copy/direct identical=True max diff vs FA 0.00098 PASS
+decodes first, 3 prefills: contig=True direct_out_tested=True copy/direct identical=True max diff vs FA 0.00195 PASS
+interleaved order: contig=False direct_out_tested=True copy/direct identical=True max diff vs FA 0.01562 PASS
+prefill first: contig=False direct_out_tested=True copy/direct identical=True max diff vs FA 0.00781 PASS
+big decode batch: contig=True direct_out_tested=True copy/direct identical=True max diff vs FA 0.00049 PASS
+ALL PASS
