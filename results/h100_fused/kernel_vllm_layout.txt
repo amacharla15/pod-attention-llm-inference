@@ -1,0 +1,58 @@
+correctness: fused path vs vLLM FA3 on vLLM's KV layout (test_fused_layout.py)
+decodes first, 1 prefill: max diff vs vLLM FA3 0.00098 over 2 steps x 2 layers PASS
+decodes first, 3 prefills: max diff vs vLLM FA3 0.00195 over 2 steps x 2 layers PASS
+prefill first: max diff vs vLLM FA3 0.00049 over 2 steps x 2 layers PASS
+decodes on both sides: max diff vs vLLM FA3 0.00781 over 2 steps x 2 layers PASS
+short decodes, partial pages: max diff vs vLLM FA3 0.00391 over 2 steps x 2 layers PASS
+long decodes (32 chunks): max diff vs vLLM FA3 0.00049 over 2 steps x 2 layers PASS
+big decode batch: max diff vs vLLM FA3 0.00049 over 1 steps x 1 layers PASS
+interleaved prefills (expect FA3): plan None (falls back to FA3) PASS
+ALL PASS
+BatchPOD writes straight into the output buffer: True
+
+timings: median of 5 reps x 20 calls, us. one prefill request + N decode requests. plan = CPU wall time, ms.
+prefill 1024@16384 + 64 decodes @4096
+  fused    650.6 us [631.8, 635.3, 650.6, 672.1, 704.1]  max diff vs FA3 0.00098  plan 0.58 ms
+  POD     1050.0 us [1010.2, 1019.0, 1050.0, 1138.6, 1139.0]  max diff vs FA3 0.00049  plan 1.63 ms
+  FA3      841.2 us [824.7, 828.5, 841.2, 847.2, 864.6]
+  fused vs FA3 +29.3% | fused vs POD +61.4% | POD vs FA3 -19.9%
+prefill 2048@16384 + 64 decodes @8192
+  fused   1298.0 us [1205.1, 1271.4, 1298.0, 1306.7, 1321.5]  max diff vs FA3 0.00049  plan 11.75 ms
+  POD     1941.1 us [1929.0, 1931.8, 1941.1, 1965.5, 2112.3]  max diff vs FA3 0.00049  plan 85.16 ms
+  FA3     1604.1 us [1524.7, 1565.8, 1604.1, 1626.8, 1632.0]
+  fused vs FA3 +23.6% | fused vs POD +49.5% | POD vs FA3 -17.4%
+prefill 512@16384 + 16 decodes @8192
+  fused    337.4 us [336.2, 336.4, 337.4, 345.7, 350.2]  max diff vs FA3 0.00049  plan 0.50 ms
+  POD      640.4 us [623.6, 628.1, 640.4, 649.3, 654.7]  max diff vs FA3 0.00049  plan 0.39 ms
+  FA3      442.0 us [440.5, 441.0, 442.0, 442.2, 444.7]
+  fused vs FA3 +31.0% | fused vs POD +89.8% | POD vs FA3 -31.0%
+prefill 512@16384 + 128 decodes @1024
+  fused    333.1 us [330.7, 330.8, 333.1, 338.0, 338.2]  max diff vs FA3 0.00195  plan 0.54 ms
+  POD      660.1 us [629.9, 650.6, 660.1, 673.6, 696.1]  max diff vs FA3 0.00195  plan 0.40 ms
+  FA3      453.0 us [452.4, 452.5, 453.0, 456.4, 460.9]
+  fused vs FA3 +36.0% | fused vs POD +98.2% | POD vs FA3 -31.4%
+prefill 1024@16384 + 64 decodes @16384
+  fused   1716.4 us [1715.8, 1716.4, 1716.4, 1716.9, 1717.3]  max diff vs FA3 0.00024  plan 5.98 ms
+  POD     1584.6 us [1563.3, 1583.5, 1584.6, 1605.3, 1622.1]  max diff vs FA3 0.00024  plan 5.99 ms
+  FA3     1902.3 us [1890.1, 1900.8, 1902.3, 1903.1, 1903.3]
+  fused vs FA3 +10.8% | fused vs POD -7.7% | POD vs FA3 +20.0%
+prefill 512@4096 + 64 decodes @2048
+  fused    249.5 us [244.5, 248.8, 249.5, 253.9, 255.3]  max diff vs FA3 0.00098  plan 0.50 ms
+  POD      227.0 us [225.2, 225.4, 227.0, 227.4, 227.4]  max diff vs FA3 0.00098  plan 0.40 ms
+  FA3      296.5 us [296.0, 296.5, 296.5, 297.3, 298.2]
+  fused vs FA3 +18.9% | fused vs POD -9.0% | POD vs FA3 +30.6%
+prefill 976@8192 + 48 decodes @8192
+  fused    681.0 us [680.2, 680.5, 681.0, 681.2, 681.2]  max diff vs FA3 0.00049  plan 0.66 ms
+  POD      744.1 us [743.4, 743.7, 744.1, 744.3, 744.6]  max diff vs FA3 0.00049  plan 0.50 ms
+  FA3      793.8 us [783.7, 791.8, 793.8, 795.4, 796.9]
+  fused vs FA3 +16.6% | fused vs POD +9.3% | POD vs FA3 +6.7%
+prefill 1020@8192 + 4 decodes @2048
+  fused    310.4 us [310.1, 310.2, 310.4, 328.1, 336.3]  max diff vs FA3 0.00049  plan 0.48 ms
+  POD      459.2 us [458.2, 459.2, 459.2, 471.3, 474.4]  max diff vs FA3 0.00049  plan 0.35 ms
+  FA3      284.3 us [284.2, 284.2, 284.3, 286.6, 288.1]
+  fused vs FA3 -8.4% | fused vs POD +47.9% | POD vs FA3 -38.1%
+prefill 64@8192 + 64 decodes @8192
+  fused    768.9 us [768.5, 768.6, 768.9, 769.2, 769.8]  max diff vs FA3 0.00049  plan 10.21 ms
+  POD      744.7 us [743.9, 744.5, 744.7, 745.8, 745.8]  max diff vs FA3 0.00049  plan 5.99 ms
+  FA3      789.8 us [788.4, 788.9, 789.8, 790.8, 791.1]
+  fused vs FA3 +2.7% | fused vs POD -3.1% | POD vs FA3 +6.1%

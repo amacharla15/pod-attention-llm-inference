@@ -1,0 +1,26 @@
+Qwen3-4B, 1x H100 SXM, vLLM 0.34.0, --attention-backend FLASH_ATTN --block-size 16 --max-num-batched-tokens 1024
+--max-num-seqs 128 --max-model-len 20000 --no-enable-prefix-caching; vllm bench serve random 8192 in / 512 out,
+200 prompts, max concurrency 48, --ignore-eos, seed 0. modes: 0 = FA3, 1 = BatchPOD (cost-model dispatch), 4 = fused.
+
+rep 1 mode 0: Output token throughput (tok/s):         1267.42
+rep 1 mode 1: Output token throughput (tok/s):         1294.65
+rep 1 mode 4: Output token throughput (tok/s):         1328.14
+rep 2 mode 4: Output token throughput (tok/s):         1324.86
+rep 2 mode 1: Output token throughput (tok/s):         1307.91
+rep 2 mode 0: Output token throughput (tok/s):         1268.49
+rep 3 mode 0: Output token throughput (tok/s):         1270.59
+rep 3 mode 1: Output token throughput (tok/s):         1305.40
+rep 3 mode 4: Output token throughput (tok/s):         1329.38
+
+results_v2/Qwen3-4B_mnbt1024_in8192_c48
+output_throughput   mode0:   1268.83 +-   1.61  mode1:   1302.65 +-   7.04 (+2.67%)  mode4:   1327.46 +-   2.33 (+4.62%)
+mean_tpot_ms        mode0:     32.97 +-   0.03  mode1:     31.89 +-   0.05 (-3.26%)  mode4:     31.43 +-   0.04 (-4.67%)
+median_tpot_ms      mode0:     35.50 +-   0.04  mode1:     34.19 +-   0.02 (-3.70%)  mode4:     33.74 +-   0.03 (-4.95%)
+mean_ttft_ms        mode0:   1759.57 +-  11.33  mode1:   1813.91 +-  79.59 (+3.09%)  mode4:   1697.24 +-  21.22 (-3.54%)
+median_ttft_ms      mode0:    577.62 +-   4.44  mode1:    573.45 +-  17.89 (-0.72%)  mode4:    537.38 +-   3.63 (-6.97%)
+mean_e2el_ms        mode0:  18607.31 +-  23.33  mode1:  18111.59 +-  96.60 (-2.66%)  mode4:  17758.60 +-  30.99 (-4.56%)
+
+dispatch counters (last stats line of each server):
+mode 1 (all reps): steps 2600 mixed 1678 planned 1451 pod_layers 52236
+mode 4 rep 1/2: steps 2600 mixed 1678 planned 1678 fused_layers 60948 fused_noncontig 0 fused_rejected 0
+mode 4 rep 3:   steps 2600 mixed 1680 planned 1680 fused_layers 61020 fused_noncontig 0 fused_rejected 0

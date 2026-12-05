@@ -1,0 +1,4 @@
+identical outputs: 18/64
+chosen-token logprob difference over 8375 shared steps: median 0.00054 p99 0.07562 max 0.70225
+at each divergence, run A's logprob gap between its pick and run B's pick: min 0.0000 median 0.1250 max 2.0000
+divergences with gap > 0.5 (would be suspicious): [(1.9999999403953552, 172)]

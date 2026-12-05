@@ -1,0 +1,22 @@
+W1205 16:30:04.479000 4275 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 16:30:04.480000 4275 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 16:30:04.480000 4275 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+--- get_kv_cache_shape: missing
+--- get_kv_cache_stride_order: missing
+--- get_supported_kernel_block_sizes: 
+    @classmethod
+    def get_supported_kernel_block_sizes(
+        cls, kv_cache_spec: KVCacheSpec | None = None
+    ) -> list[int | MultipleOf]:
+        if current_platform.is_xpu():
+            return [MultipleOf(64)]
+        if block_size := cls._get_sm90_fa4_fp8_kv_block_size(kv_cache_spec):
+            return [block_size]
+        if block_size := cls._get_fa4_hd256_block_size(kv_cache_spec):
+            # Sliding-window specs select the smallest advertised size.
+            return [block_size]
+        return [MultipleOf(16)]
+
+--- shape call failed: type object 'FlashAttentionBackend' has no attribute 'get_kv_cache_shape'
+--- forward lines that split the cache:
+        key_cache, value_cache = kv_cache.transpose(1, 2).split(self.head_size, dim=-1)

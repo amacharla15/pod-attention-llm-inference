@@ -1,0 +1,373 @@
+W1205 16:41:58.505000 7549 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 16:41:58.505000 7549 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 16:41:58.505000 7549 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[pod-dispatch] enabled: mode 4, ratio 2.5..20.0, min decode kv 65536, direct output buffers: True
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:38] 
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen3-4B
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:38] 
+(APIServer pid=7549) INFO 12-05 16:42:06 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-4B', 'model': 'Qwen/Qwen3-4B', 'max_model_len': 20000, 'attention_backend': 'FLASH_ATTN', 'block_size': 16, 'gpu_memory_utilization': 0.9, 'enable_prefix_caching': False, 'max_num_batched_tokens': 1024, 'max_num_seqs': 128}
+(APIServer pid=7549) WARNING 12-05 16:42:06 [interface.py:1500] Unknown vLLM environment variable detected: VLLM_POD_DISPATCH
+(APIServer pid=7549) WARNING 12-05 16:42:06 [interface.py:1500] Unknown vLLM environment variable detected: VLLM_POD_LOG_EVERY
+(APIServer pid=7549) WARNING 12-05 16:42:06 [interface.py:1500] Unknown vLLM environment variable detected: VLLM_FUSED_INCLUDE
+(APIServer pid=7549) WARNING 12-05 16:42:06 [interface.py:1500] Unknown vLLM environment variable detected: VLLM_BLOCK_SIZE
+(APIServer pid=7549) INFO 12-05 16:42:08 [model.py:761] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=7549) INFO 12-05 16:42:08 [model.py:2214] Using max model len 20000
+(APIServer pid=7549) INFO 12-05 16:42:08 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=1024.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/3 [00:00<?, ?it/s]Parse safetensors files:  33%|███▎      | 1/3 [00:00<00:01,  1.82it/s]Parse safetensors files: 100%|██████████| 3/3 [00:00<00:00,  5.45it/s]Parse safetensors files: 100%|██████████| 3/3 [00:00<00:00,  4.54it/s]
+(APIServer pid=7549) INFO 12-05 16:42:09 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1422.76it/s]
+(APIServer pid=7549) INFO 12-05 16:42:11 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1205 16:42:12.988000 7853 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 16:42:12.988000 7853 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 16:42:12.988000 7853 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[pod-dispatch] enabled: mode 4, ratio 2.5..20.0, min decode kv 65536, direct output buffers: True
+(EngineCore pid=7853) INFO 12-05 16:42:20 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='Qwen/Qwen3-4B', speculative_config=None, tokenizer='Qwen/Qwen3-4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=20000, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3-4B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [1024], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_prefill_cudagraph_capture_tokens': 256, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'max_decode_cudagraph_capture_requests': 128, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 256, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=7853) INFO 12-05 16:42:20 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_bc3909cb71304575a0974058f008d5f2 backend=nccl
+(EngineCore pid=7853) INFO 12-05 16:42:20 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=7853) WARNING 12-05 16:42:20 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.3 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=7853) INFO 12-05 16:42:21 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=7853) INFO 12-05 16:42:21 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=7853) INFO 12-05 16:42:21 [cuda.py:489] Using AttentionBackendEnum.FLASH_ATTN backend.
+(EngineCore pid=7853) INFO 12-05 16:42:21 [flash_attn.py:1131] Using FlashAttention version 3
+(EngineCore pid=7853) INFO 12-05 16:42:21 [base_loader.py:95] Initializing model took 0.398126 seconds
+(EngineCore pid=7853) INFO 12-05 16:42:22 [weight_utils.py:1154] Filesystem type for checkpoints: NFS4. Checkpoint size: 7.49 GiB. Available RAM: 207.08 GiB.
+(EngineCore pid=7853) INFO 12-05 16:42:22 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+(EngineCore pid=7853) INFO 12-05 16:42:22 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/3)
+(EngineCore pid=7853) INFO 12-05 16:42:23 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/3)
+Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:00<00:01,  1.54it/s]
+(EngineCore pid=7853) INFO 12-05 16:42:23 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/3)
+(EngineCore pid=7853) INFO 12-05 16:42:23 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.66s
+Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:01<00:00,  1.47it/s]
+Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:01<00:00,  2.09it/s]
+
+(EngineCore pid=7853) INFO 12-05 16:42:24 [default_loader.py:543] Loading weights took 1.44 seconds
+(EngineCore pid=7853) INFO 12-05 16:42:25 [model_runner.py:441] Model loading took 7.56 GiB memory and 3.880238 seconds
+(EngineCore pid=7853) INFO 12-05 16:42:25 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=7853) INFO 12-05 16:42:25 [torch_utils.py:301] Reducing Torch threads from 23 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=7853) INFO 12-05 16:42:25 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=7853) INFO 12-05 16:42:26 [caching.py:368] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=37
+(EngineCore pid=7853) INFO 12-05 16:42:26 [decorators.py:326] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/9cb3052bb85cc00f26e20efbfb8edf6d54b2c9b76dc81a9b25d76fe00946a47d/rank_0_0/model
+(EngineCore pid=7853) INFO 12-05 16:42:26 [monitor.py:62] [backbone] torch.compile took 0.20 s in total
+(EngineCore pid=7853) INFO 12-05 16:42:26 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.03 s
+(EngineCore pid=7853) INFO 12-05 16:43:38 [gpu_worker.py:795] Available KV cache memory: 63.27 GiB
+(EngineCore pid=7853) INFO 12-05 16:43:38 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=7853) INFO 12-05 16:43:38 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=7853) INFO 12-05 16:43:38 [kernel_warmup.py:578] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=7853) INFO 12-05 16:43:38 [kernel_warmup.py:591] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-05 16:43:38,729 - INFO - autotuner.py:1121 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-05 16:43:38,828 - INFO - autotune_cache.py:582 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/workspace/fi_ws_fused_vllm/.cache/flashinfer/autotune/v2/da474cd970326e29', hits=0, misses=0)
+(EngineCore pid=7853) INFO 12-05 16:43:38 [kernel_warmup.py:476] Running FlashInfer autotune with 1024 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024).
+2026-12-05 16:43:38,903 - INFO - autotuner.py:1146 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 2/35 [00:00<00:02, 14.95it/s]Capturing CUDA graphs (PIECEWISE):  11%|█▏        | 4/35 [00:00<00:01, 16.75it/s]Capturing CUDA graphs (PIECEWISE):  17%|█▋        | 6/35 [00:00<00:01, 17.00it/s]Capturing CUDA graphs (PIECEWISE):  23%|██▎       | 8/35 [00:00<00:01, 17.23it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 10/35 [00:00<00:01, 17.23it/s]Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 12/35 [00:00<00:01, 17.29it/s]Capturing CUDA graphs (PIECEWISE):  40%|████      | 14/35 [00:00<00:01, 17.14it/s]Capturing CUDA graphs (PIECEWISE):  46%|████▌     | 16/35 [00:00<00:01, 17.02it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████▏    | 18/35 [00:01<00:01, 16.19it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 20/35 [00:01<00:00, 15.05it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 22/35 [00:01<00:00, 14.51it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 24/35 [00:01<00:00, 14.26it/s]Capturing CUDA graphs (PIECEWISE):  74%|███████▍  | 26/35 [00:01<00:00, 13.95it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 28/35 [00:01<00:00, 13.84it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▌ | 30/35 [00:01<00:00, 14.89it/s]Capturing CUDA graphs (PIECEWISE):  91%|█████████▏| 32/35 [00:02<00:00, 15.78it/s]Capturing CUDA graphs (PIECEWISE):  97%|█████████▋| 34/35 [00:02<00:00, 16.72it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 35/35 [00:02<00:00, 15.92it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/19 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  21%|██        | 4/19 [00:00<00:00, 34.07it/s]Capturing CUDA graphs (FULL):  42%|████▏     | 8/19 [00:00<00:00, 34.75it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 12/19 [00:00<00:00, 33.94it/s]Capturing CUDA graphs (FULL):  84%|████████▍ | 16/19 [00:00<00:00, 35.01it/s]Capturing CUDA graphs (FULL): 100%|██████████| 19/19 [00:00<00:00, 34.96it/s]
+(EngineCore pid=7853) INFO 12-05 16:43:43 [model_runner.py:1216] Graph capturing finished in 4 secs, took 0.35 GiB
+(EngineCore pid=7853) INFO 12-05 16:43:43 [gpu_worker.py:1175] Free memory on device (78.48/79.18 GiB) on startup. Desired GPU memory utilization is (0.9, 71.26 GiB). Actual usage is 7.72 GiB for consumed memory (weights + non-torch), 0.27 GiB for peak activation, and 0.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=67410087015` (62.78 GiB) to fit into requested memory, or `--kv-cache-memory=75160413696` (70.0 GiB) to fully utilize gpu memory. Current kv cache memory in use is 63.27 GiB.
+(EngineCore pid=7853) INFO 12-05 16:43:43 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=7853) WARNING 12-05 16:43:44 [extensible_kv_cache.py:662] gpu_memory_utilization=0.9 caps this instance at 71.26 GiB, keeping 6.22 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=7853) INFO 12-05 16:43:44 [extensible_kv_cache.py:693] Memory after warmup: 69.67 GiB free, 0.07 GiB committed to the KV cache, 0.38 GiB kept for transient activations (0.3 GiB allocated at peak, 0.38 GiB of torch reservation growth); 28256 KV cache blocks (62.09 GiB) fit within the requested 71.26 GiB. Torch may reserve up to 15.67 GiB.
+(EngineCore pid=7853) INFO 12-05 16:43:44 [kv_cache_utils.py:1168] GPU KV cache size: 452,096 tokens, Maximum concurrency for 20,000 tokens per request: 22.60x
+(EngineCore pid=7853) INFO 12-05 16:43:44 [extensible_kv_cache.py:536] Extended KV cache to 28256 blocks (62.09 GiB).
+(EngineCore pid=7853) INFO 12-05 16:43:44 [core.py:451] init engine (profile, create kv cache, warmup model) took 79.27 s (compilation: 0.20 s)
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1213.70it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/3 [00:00<?, ?it/s]Parse safetensors files:  33%|███▎      | 1/3 [00:00<00:01,  1.76it/s]Parse safetensors files: 100%|██████████| 3/3 [00:00<00:00,  4.53it/s]
+(EngineCore pid=7853) INFO 12-05 16:43:46 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=7549) INFO 12-05 16:43:46 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=7549) INFO 12-05 16:43:46 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=7549) INFO 12-05 16:43:47 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=7549) WARNING 12-05 16:43:47 [model.py:1931] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=7549) INFO 12-05 16:43:47 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:188] Available routes are:
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=7549) INFO 12-05 16:43:47 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [7549]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:34166 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47142 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47144 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47144 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47156 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47166 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47210 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47232 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47234 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47250 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47264 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47282 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47302 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47336 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47340 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47372 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47388 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47396 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47416 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47426 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47464 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47466 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47480 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47494 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47500 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47546 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 200 mixed 127 planned 127 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 5076 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 117s
+(APIServer pid=7549) INFO 12-05 16:44:17 [loggers.py:335] Engine 000: Avg prompt throughput: 18840.1 tokens/s, Avg generation throughput: 220.2 tokens/s, Running: 24 reqs, Waiting: 24 reqs, GPU KV cache usage: 43.7%
+[pod-dispatch] mode 4 steps 400 mixed 327 planned 327 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 12276 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 123s
+[pod-dispatch] mode 4 steps 600 mixed 402 planned 402 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 15012 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 129s
+INFO:     127.0.0.1:47144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47156 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=7549) INFO 12-05 16:44:27 [loggers.py:335] Engine 000: Avg prompt throughput: 20472.2 tokens/s, Avg generation throughput: 1373.4 tokens/s, Running: 48 reqs, Waiting: 0 reqs, GPU KV cache usage: 88.7%
+INFO:     127.0.0.1:47166 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47210 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47232 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47234 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47250 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47264 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47282 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47302 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47336 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47340 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 800 mixed 598 planned 598 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 22032 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 136s
+INFO:     127.0.0.1:47356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47372 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47388 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47396 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47416 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47426 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=7549) INFO 12-05 16:44:37 [loggers.py:335] Engine 000: Avg prompt throughput: 27026.3 tokens/s, Avg generation throughput: 1251.9 tokens/s, Running: 47 reqs, Waiting: 1 reqs, GPU KV cache usage: 86.8%
+INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47464 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47466 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47480 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47494 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47500 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47546 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 1000 mixed 798 planned 798 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 29232 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 143s
+INFO:     127.0.0.1:47144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47156 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47166 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47210 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47220 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 1200 mixed 875 planned 875 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 32004 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 149s
+(APIServer pid=7549) INFO 12-05 16:44:47 [loggers.py:335] Engine 000: Avg prompt throughput: 18835.4 tokens/s, Avg generation throughput: 1468.2 tokens/s, Running: 48 reqs, Waiting: 0 reqs, GPU KV cache usage: 89.0%
+INFO:     127.0.0.1:47232 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47234 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47250 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47264 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47282 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47302 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47336 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47340 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47372 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47388 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47396 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 1400 mixed 1075 planned 1075 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 39204 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 157s
+INFO:     127.0.0.1:47416 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47426 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47464 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47466 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47480 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47494 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47500 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=7549) INFO 12-05 16:44:57 [loggers.py:335] Engine 000: Avg prompt throughput: 26209.1 tokens/s, Avg generation throughput: 1253.7 tokens/s, Running: 47 reqs, Waiting: 0 reqs, GPU KV cache usage: 86.6%
+INFO:     127.0.0.1:47502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47546 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 1600 mixed 1207 planned 1207 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 43992 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 163s
+INFO:     127.0.0.1:47144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47156 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47166 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47210 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47232 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47234 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47250 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47264 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47282 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=7549) INFO 12-05 16:45:07 [loggers.py:335] Engine 000: Avg prompt throughput: 18832.4 tokens/s, Avg generation throughput: 1467.3 tokens/s, Running: 48 reqs, Waiting: 0 reqs, GPU KV cache usage: 88.4%
+INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47302 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 1800 mixed 1353 planned 1353 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 49212 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 170s
+INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47336 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47340 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47372 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47388 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47396 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47416 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47426 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47464 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47466 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47480 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47494 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47500 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 2000 mixed 1553 planned 1553 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 56412 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 177s
+INFO:     127.0.0.1:47502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47546 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=7549) INFO 12-05 16:45:17 [loggers.py:335] Engine 000: Avg prompt throughput: 26208.0 tokens/s, Avg generation throughput: 1263.3 tokens/s, Running: 48 reqs, Waiting: 0 reqs, GPU KV cache usage: 88.4%
+INFO:     127.0.0.1:47144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47156 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47166 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 2200 mixed 1631 planned 1631 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 59220 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 183s
+INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47210 - "POST /v1/completions HTTP/1.1" 200 OK
+[pod-dispatch] mode 4 steps 2400 mixed 1678 planned 1678 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 60948 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 188s
+(APIServer pid=7549) INFO 12-05 16:45:27 [loggers.py:335] Engine 000: Avg prompt throughput: 7372.4 tokens/s, Avg generation throughput: 1697.9 tokens/s, Running: 18 reqs, Waiting: 0 reqs, GPU KV cache usage: 34.1%
+[pod-dispatch] mode 4 steps 2600 mixed 1678 planned 1678 pod_layers 0 copy_layers 0 planned_but_fa_layers 0 plan_err 0 fused_layers 60948 fused_noncontig 0 fused_too_big 0 q_copies 0 fused_rejected 0 elapsed 190s
+INFO:     127.0.0.1:47304 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47314 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=7549) INFO 12-05 16:45:30 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=7549) INFO 12-05 16:45:30 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=7549) INFO 12-05 16:45:30 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=7549) INFO 12-05 16:45:30 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=7549) INFO 12-05 16:45:30 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=7549) WARNING 12-05 16:45:30 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=7549) WARNING 12-05 16:45:30 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 7853
+(EngineCore pid=7853) INFO 12-05 16:45:30 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=7853) INFO 12-05 16:45:30 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=7853) INFO 12-05 16:45:30 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=7853) INFO 12-05 16:45:30 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=7549) INFO 12-05 16:45:30 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=7549) INFO 12-05 16:45:30 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=7549) INFO 12-05 16:45:30 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=7549) INFO 12-05 16:45:30 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=7549) INFO 12-05 16:45:30 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=7549) INFO 12-05 16:45:30 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/opt/conda/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
